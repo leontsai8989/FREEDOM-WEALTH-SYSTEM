@@ -68,7 +68,6 @@
         .freedom-mark { width: 39px; height: 39px; border-radius: 12px; display: grid; place-items: center; background: #173532; color: #F1C56F; font: italic 700 24px Georgia, serif; flex: 0 0 auto; }
         .freedom-brand-title { color: #173532; font-size: 17px; line-height: 1; font-weight: 900; letter-spacing: .04em; }
         .freedom-brand-sub { color: #56716B; font-size: 10px; font-weight: 800; letter-spacing: .06em; margin-top: 5px; white-space: nowrap; }
-        .freedom-brand-update { color: #8A9A94; font-size: 10px; font-weight: 800; margin-top: 4px; white-space: nowrap; }
         .freedom-tabs { display: flex; align-items: center; padding: 4px; gap: 3px; border-radius: 11px; background: #EDE7DC; }
         .freedom-tab { border: 0; border-radius: 8px; padding: 8px 13px; font-size: 12px; font-weight: 900; color: #58716A; background: transparent; transition: .2s ease; white-space: nowrap; }
         .freedom-tab.active { background: #FFFDF9; color: #173532; box-shadow: 0 1px 4px rgba(30, 51, 44, .14); }
@@ -112,9 +111,16 @@
         }
         .asset-workspace { display:grid; grid-template-columns:230px minmax(0,1fr); align-items:stretch; }
         .asset-allocation { display:flex; flex-direction:column; gap:8px; padding:14px; background:#FBFAF6; border-right:1px solid #EAE8E3; }
+        .asset-allocation-chart { position:relative; min-height:214px; margin-bottom:4px; padding:10px 4px 6px; display:flex; flex-direction:column; align-items:center; }
+        .asset-allocation-chart h3 { align-self:stretch; color:#173B36; font-size:12px; font-weight:900; }
+        .asset-allocation-chart p { align-self:stretch; margin-top:3px; color:#82918B; font-size:9px; font-weight:800; }
+        .asset-pie-wrap { position:relative; width:168px; height:168px; margin-top:8px; }
+        .asset-pie-center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; pointer-events:none; }
+        .asset-pie-center span { color:#82918B; font-size:9px; font-weight:900; }
+        .asset-pie-center b { max-width:105px; color:#173B36; font-size:13px; font-weight:900; line-height:1.2; text-align:center; overflow-wrap:anywhere; }
         .asset-allocation-card { border:1px solid #ECE7DC; background:#fff; border-radius:10px; padding:10px 11px; min-width:0; }
         .asset-allocation-card span { display:block; color:#58716A; font-size:10px; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }.asset-allocation-card b { display:block; color:#173B36; font:700 14px 'JetBrains Mono',monospace; letter-spacing:-.06em; margin-top:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }.asset-allocation-card small { color:#88948E; font-size:9px; font-weight:800; display:block; margin-top:4px; }
-        .asset-allocation-card.cash { border-top:3px solid #55A77A; }.asset-allocation-card.deposit { border-top:3px solid #5F91C8; }.asset-allocation-card.investment { border-top:3px solid #D7A84B; }.asset-allocation-card.crypto { border-top:3px solid #9A72BE; }.asset-allocation-card.liability { border-top:3px solid #D96B6B; }.asset-allocation-card.liability b { color:#D65757; }
+        .asset-allocation-card.cash { border-top:3px solid #4F8068; }.asset-allocation-card.deposit { border-top:3px solid #6688B7; }.asset-allocation-card.investment { border-top:3px solid #6F6BB3; }.asset-allocation-card.other { border-top:3px solid #9A8CB2; }.asset-allocation-card.liability { border-top:3px solid #D96B6B; }.asset-allocation-card.liability b { color:#D65757; }
         .account-chip { display:inline-flex; align-items:center; justify-content:center; border-radius:999px; min-width:106px; height:36px; padding:0 34px 0 18px; font-size:13px; line-height:1; font-weight:900; white-space:nowrap; text-align:center; }.account-chip.cash { background:#E6F5EC; color:#3D7D58; }.account-chip.deposit { background:#E8F0FA; color:#4979AD; }.account-chip.investment { background:#FBF0D8; color:#A16E15; }.account-chip.crypto { background:#F1E8F8; color:#775396; }.account-chip.policy { background:#F9E9D8; color:#AA6D2D; }.account-chip.liability { background:#FCE9E9; color:#C95656; }.account-chip.other { background:#EEF0F0; color:#63716C; }
         /* Let the whole page scroll naturally; a nested account-list scrollbar is awkward on desktop. */
         .account-table-scroll { max-height: none; overflow: visible; }
@@ -124,7 +130,7 @@
         input[type="number"] { appearance: textfield; -moz-appearance: textfield; }
         input[type="number"]::-webkit-outer-spin-button,
         input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-        @media (max-width: 700px) { .asset-workspace { display:block; }.asset-allocation { display:grid; grid-template-columns:repeat(2,1fr); border-right:0; border-bottom:1px solid #EAE8E3; }.asset-allocation-card:last-child { grid-column:span 2; } }
+        @media (max-width: 700px) { .asset-workspace { display:block; }.asset-allocation { display:grid; grid-template-columns:repeat(2,1fr); border-right:0; border-bottom:1px solid #EAE8E3; }.asset-allocation-chart { grid-column:1 / -1; min-height:225px; }.asset-allocation-card:last-child { grid-column:span 2; } }
 
         .card-wrap {
             background: #FFFFFF;
@@ -399,7 +405,7 @@
         <header class="freedom-header mb-6 shrink-0">
             <div class="freedom-brand">
                 <div class="freedom-mark">f</div>
-                <div><div class="freedom-brand-title">自由路徑</div><div class="freedom-brand-sub">FREEDOM WEALTH SYSTEM</div><div class="freedom-brand-update">本次更新：2026/09/16</div></div>
+                <div><div class="freedom-brand-title">自由路徑</div><div class="freedom-brand-sub">FREEDOM WEALTH SYSTEM</div></div>
             </div>
 
             <nav class="freedom-tabs" aria-label="主要分頁">
@@ -498,7 +504,12 @@
 
                             <div class="asset-workspace">
                             <section class="asset-allocation" aria-label="資產配置總覽">
-                                <article v-for="item in assetCategorySummaries" :key="item.key" class="asset-allocation-card" :class="item.key"><span>{{ item.icon }} {{ item.label }}</span><b class="private-number">NT$ {{ item.amount.toLocaleString() }}</b><small>{{ item.count }} 筆帳戶</small></article>
+                                <div class="asset-allocation-chart">
+                                    <h3>資產配置</h3>
+                                    <p>依分類標籤自動計算，不含負債</p>
+                                    <div class="asset-pie-wrap"><canvas ref="allocationChartRef"></canvas><div class="asset-pie-center"><span>總資產</span><b class="private-number">NT$ {{ compactMoney(totalBankAssets) }}</b></div></div>
+                                </div>
+                                <article v-for="item in assetCategorySummaries" :key="item.key" class="asset-allocation-card" :class="item.key" :style="item.key !== 'liability' ? { borderTopColor: assetCategoryColor(item) } : null"><span>{{ item.icon }} {{ item.label }}</span><b class="private-number">NT$ {{ item.amount.toLocaleString() }}</b><small>{{ item.count }} 筆帳戶</small></article>
                             </section>
 
                             <div class="asset-detail-area">
@@ -627,16 +638,23 @@
                         </div>
 
                         <section class="asset-loan-card mt-5 glass rounded-md border-[#EAE8E3] overflow-hidden">
-                            <div class="asset-loan-head px-6 py-5 border-b border-[#EAE8E3] bg-[#FAF9F6]"><h3 class="text-sm font-black text-[#333]">貸款攤還與現金流</h3><p class="mt-1 text-[10px] font-bold text-[#777]">記錄貸款餘額與月付本息，並可選擇是否納入五階段的每月現金流。</p></div>
+                            <div class="asset-loan-head px-6 py-5 border-b border-[#EAE8E3] bg-[#FAF9F6]"><h3 class="text-sm font-black text-[#333]">貸款與利息管理</h3><p class="mt-1 text-[10px] font-bold text-[#777]">一般貸款依期數攤還；保單借款保留原保單淨值，借款本金與未付利息另外列為負債。</p></div>
                             <div class="asset-loan-form">
+                                <label class="asset-loan-field">貸款類型<select v-model="loanForm.loanKind" class="edit-input w-full"><option value="installment">一般分期貸款</option><option value="policy">保單借款</option></select></label>
                                 <label class="asset-loan-field">撥款日期<span class="loan-date-combo"><input v-model="loanForm.startDate" @change="normalizeLoanFormDate" @keydown.enter.prevent="$event.target.blur()" type="text" inputmode="numeric" placeholder="YYYY/MM/DD" class="edit-input w-full"><span class="loan-date-picker" title="選擇日期">▦<input type="date" :value="normalizeDateInput(loanForm.startDate)" @input="setLoanFormDate($event.target.value)"></span></span></label>
                                 <label class="asset-loan-field">貸款名稱<input v-model="loanForm.name" placeholder="輸入貸款名稱" class="edit-input w-full"></label>
-                                <label class="asset-loan-field">原始本金<input v-model.number="loanForm.principal" @keydown.enter.prevent="$event.target.blur()" type="number" placeholder="輸入原始本金" class="edit-input w-full"></label>
+                                <label class="asset-loan-field">{{ loanForm.loanKind === 'policy' ? '目前借款本金' : '原始本金' }}<input v-model.number="loanForm.principal" @keydown.enter.prevent="$event.target.blur()" type="number" placeholder="輸入本金" class="edit-input w-full"></label>
                                 <label class="asset-loan-field">年利率 %<input v-model.number="loanForm.annualRate" @keydown.enter.prevent="$event.target.blur()" type="number" step="0.01" placeholder="輸入年利率" class="edit-input w-full"></label>
-                                <label class="asset-loan-field">總期數<input v-model.number="loanForm.termMonths" @keydown.enter.prevent="$event.target.blur()" type="number" placeholder="輸入總期數" class="edit-input w-full"></label>
-                                <label class="asset-loan-field">已繳期數<input v-model.number="loanForm.paidMonths" @keydown.enter.prevent="$event.target.blur()" type="number" placeholder="已繳期數" class="edit-input w-full"></label>
+                                <template v-if="loanForm.loanKind === 'policy'">
+                                    <label class="asset-loan-field">上次付息日（未曾付息請填撥款日）<span class="loan-date-combo"><input v-model="loanForm.interestPaidThrough" @keydown.enter.prevent="$event.target.blur()" type="text" inputmode="numeric" placeholder="未曾付息請填撥款日" class="edit-input w-full"><span class="loan-date-picker" title="選擇日期">▦<input type="date" :value="normalizeDateInput(loanForm.interestPaidThrough)" @input="loanForm.interestPaidThrough = $event.target.value"></span></span></label>
+                                    <label class="asset-loan-field">預計下次付息日<span class="loan-date-combo"><input v-model="loanForm.nextInterestDate" @keydown.enter.prevent="$event.target.blur()" type="text" inputmode="numeric" placeholder="YYYY/MM/DD" class="edit-input w-full"><span class="loan-date-picker" title="選擇日期">▦<input type="date" :value="normalizeDateInput(loanForm.nextInterestDate)" @input="loanForm.nextInterestDate = $event.target.value"></span></span></label>
+                                </template>
+                                <template v-else>
+                                    <label class="asset-loan-field">總期數<input v-model.number="loanForm.termMonths" @keydown.enter.prevent="$event.target.blur()" type="number" placeholder="輸入總期數" class="edit-input w-full"></label>
+                                    <label class="asset-loan-field">已繳期數<input v-model.number="loanForm.paidMonths" @keydown.enter.prevent="$event.target.blur()" type="number" placeholder="已繳期數" class="edit-input w-full"></label>
+                                </template>
                             </div>
-                            <div class="asset-loan-footer"><label class="text-[11px] font-bold text-[#58716A] flex items-center gap-2"><input v-model="loanForm.includeInCashflow" type="checkbox"> 本息納入每月現金流</label><span class="asset-loan-preview">月付 <b>NT$ {{ loanPreview.monthlyPayment.toLocaleString() }}</b> ・ 剩餘本金 <b>NT$ {{ loanPreview.remainingPrincipal.toLocaleString() }}</b></span><button @click="addLoan" class="asset-loan-add-btn">加入貸款</button></div>
+                            <div class="asset-loan-footer"><label class="text-[11px] font-bold text-[#58716A] flex items-center gap-2"><input v-model="loanForm.includeInCashflow" type="checkbox"> {{ loanForm.loanKind === 'policy' ? '到期利息納入當月現金流' : '本息納入每月現金流' }}</label><span class="asset-loan-preview" v-if="loanForm.loanKind === 'policy'">目前未付利息 <b>NT$ {{ loanPreview.accruedInterest.toLocaleString() }}</b> ・ 負債合計 <b>NT$ {{ loanPreview.totalLiability.toLocaleString() }}</b></span><span class="asset-loan-preview" v-else>月付 <b>NT$ {{ loanPreview.monthlyPayment.toLocaleString() }}</b> ・ 剩餘本金 <b>NT$ {{ loanPreview.remainingPrincipal.toLocaleString() }}</b></span><button @click="addLoan" class="asset-loan-add-btn">加入貸款</button></div>
                             <button v-if="loanAccounts.length" type="button" @click="loansOpen = !loansOpen" class="loan-collapse-toggle"><span>貸款明細（{{ loanAccounts.length }} 筆）</span><span>{{ loansOpen ? '收合' : '展開' }}</span></button>
                             <div v-if="loanAccounts.length && loansOpen" class="asset-loan-list">
                                 <div v-for="loan in loanAccounts" :key="accountRenderKey(loan)" class="asset-loan-item">
@@ -644,33 +662,36 @@
                                         <template v-if="isLoanEditing(loan)">
                                             <input v-model="loan.name" @keydown.enter.prevent="finishLoanEditing(loan)" class="asset-loan-name-input">
                                             <small class="asset-loan-meta-edit">
+                                                <select v-model="loan.loanKind" class="asset-loan-inline-input"><option value="installment">一般分期</option><option value="policy">保單借款</option></select>
                                                 <input v-model.number="loan.annualRate" @keydown.enter.prevent="finishLoanEditing(loan)" type="number" step="0.01" class="asset-loan-inline-input"> %
-                                                ・ <input v-model.number="loan.termMonths" @keydown.enter.prevent="finishLoanEditing(loan)" type="number" min="1" max="1200" class="asset-loan-inline-input"> 期貸款
+                                                <template v-if="loan.loanKind !== 'policy'">・ <input v-model.number="loan.termMonths" @keydown.enter.prevent="finishLoanEditing(loan)" type="number" min="1" max="1200" class="asset-loan-inline-input"> 期貸款</template>
                                                 ・ 撥款日 <span class="loan-date-combo"><input v-model="loan.startDate" @keydown.enter.prevent="finishLoanEditing(loan)" type="text" inputmode="numeric" placeholder="YYYY/MM/DD" class="asset-loan-inline-input asset-loan-inline-date"><span class="loan-date-picker" title="選擇日期">▦<input type="date" :value="normalizeDateInput(loan.startDate)" @input="setLoanDateFromPicker(loan, $event.target.value)"></span></span>
+                                                <template v-if="loan.loanKind === 'policy'">・ 上次付息日 <input v-model="loan.interestPaidThrough" type="text" placeholder="未付息填撥款日" class="asset-loan-inline-input asset-loan-inline-date"> ・ 預計下次付息日 <input v-model="loan.nextInterestDate" type="text" placeholder="YYYY/MM/DD" class="asset-loan-inline-input asset-loan-inline-date"></template>
                                             </small>
                                         </template>
                                         <template v-else>
                                             {{ loan.name }}
-                                            <small>{{ Number(loan.annualRate || 0).toFixed(2) }}% ・ {{ loan.termMonths }} 期貸款 ・ 撥款日 {{ loan.startDate || '未填' }}</small>
+                                            <small>{{ Number(loan.annualRate || 0).toFixed(2) }}% ・ {{ loan.loanKind === 'policy' ? '保單借款／無固定期數' : loan.termMonths + ' 期貸款' }} ・ 撥款日 {{ loan.startDate || '未填' }}</small>
                                         </template>
                                     </div>
                                     <div class="asset-loan-stats">
                                         <div class="asset-loan-stat danger">
-                                            <span>{{ isLoanEditing(loan) ? '原始本金' : '剩餘本金' }}</span>
+                                            <span>{{ loan.loanKind === 'policy' ? '借款本金' : (isLoanEditing(loan) ? '原始本金' : '剩餘本金') }}</span>
                                             <input v-if="isLoanEditing(loan)" v-model.number="loan.principal" @keydown.enter.prevent="finishLoanEditing(loan)" type="number" class="asset-loan-stat-input">
-                                            <b v-else class="private-number">NT$ {{ getTwdBalance(loan).toLocaleString() }}</b>
+                                            <b v-else class="private-number">NT$ {{ loan.loanKind === 'policy' ? Number(loan.principal || 0).toLocaleString() : getTwdBalance(loan).toLocaleString() }}</b>
                                         </div>
-                                        <div class="asset-loan-stat"><span>本月月付</span><b class="private-number">NT$ {{ loanMonthlyPayment(loan).toLocaleString() }}</b></div>
-                                        <div class="asset-loan-stat"><span>下期本金／利息</span><b class="private-number">{{ loanNextInstallment(loan).principal.toLocaleString() }} ／ {{ loanNextInstallment(loan).interest.toLocaleString() }}</b></div>
+                                        <div class="asset-loan-stat"><span>{{ loan.loanKind === 'policy' ? '目前未付利息' : '本月月付' }}</span><b class="private-number">NT$ {{ loan.loanKind === 'policy' ? policyLoanAccruedInterest(loan).toLocaleString() : loanMonthlyPayment(loan).toLocaleString() }}</b></div>
+                                        <div class="asset-loan-stat"><span>{{ loan.loanKind === 'policy' ? '負債合計' : '下期本金／利息' }}</span><b class="private-number">{{ loan.loanKind === 'policy' ? 'NT$ ' + getTwdBalance(loan).toLocaleString() : loanNextInstallment(loan).principal.toLocaleString() + ' ／ ' + loanNextInstallment(loan).interest.toLocaleString() }}</b></div>
                                     </div>
                                     <div class="asset-loan-controls">
-                                        <template v-if="isLoanEditing(loan)">
+                                        <template v-if="isLoanEditing(loan) && loan.loanKind !== 'policy'">
                                             <label>已繳 <input v-model.number="loan.paidMonths" @keydown.enter.prevent="finishLoanEditing(loan)" type="number" min="0" :max="loan.termMonths" class="edit-input period-input"> / {{ loan.termMonths }} 期</label>
                                         </template>
-                                        <template v-else>
+                                        <template v-else-if="loan.loanKind !== 'policy'">
                                             <span>已繳 {{ loan.paidMonths || 0 }} / {{ loan.termMonths }} 期</span>
                                         </template>
-                                        <label><input v-model="loan.includeInCashflow" @change="saveData" type="checkbox"> 納入現金流</label>
+                                        <span v-else>預計付息 {{ loan.nextInterestDate || '未設定' }}</span>
+                                        <label><input v-model="loan.includeInCashflow" @change="saveData" type="checkbox"> {{ loan.loanKind === 'policy' ? '到期利息納入現金流' : '納入現金流' }}</label>
                                         <button v-if="isLoanEditing(loan)" type="button" @click="finishLoanEditing(loan)" class="asset-loan-edit-btn primary">完成</button>
                                         <button v-else type="button" @click="toggleLoanEditing(loan, true)" class="asset-loan-edit-btn">編輯</button>
                                     </div>
@@ -699,14 +720,14 @@
                                     <div class="calculation-total"><dt>收入合計</dt><dd>{{ wealthMonthlyIncome.toLocaleString() }}</dd></div>
                                     <div><dt>－ 生活支出</dt><dd>{{ Number(wealthProfile.expense || 0).toLocaleString() }}</dd></div>
                                     <div><dt>－ 其他支出</dt><dd>{{ wealthOtherExpense.toLocaleString() }}</dd></div>
-                                    <div><dt>－ 貸款月付</dt><dd>{{ wealthLoanPayment.toLocaleString() }}</dd></div>
+                                    <div><dt>－ 貸款本息／到期利息</dt><dd>{{ wealthLoanPayment.toLocaleString() }}</dd></div>
                                     <div class="calculation-total"><dt>＝ 本月現金流</dt><dd :style="{ color: wealthCashflow >= 0 ? '#173B36' : '#B75F51' }">{{ wealthCashflow.toLocaleString() }}</dd></div>
                                 </dl>
-                                <p>單位：新台幣。其他支出可填房租、保費、臨時支出等；貸款月付只計入已勾選「納入現金流」的貸款。</p>
+                                <p>單位：新台幣。其他支出可填房租、保費、臨時支出等；一般貸款計入月付，保單借款只在下次付息日所在月份計入利息。</p>
                             </details>
                         </article>
 <article class="wealth-metric"><div class="wealth-metric-label">緊急預備金 <i :style="wealthEmergencyMet ? { color: '#55745B' } : {}">{{ wealthEmergencyMet ? '✓' : '◒' }}</i></div><strong class="private-number">{{ wealthEmergencyMonths }} <span>個月</span></strong><small :class="{ warn: !wealthEmergencyMet }">{{ wealthEmergencyStatus }}</small><details class="cashflow-calculation"><summary>查看計算過程</summary><dl><div><dt>可用現金</dt><dd>NT$ {{ availableCash.toLocaleString() }}</dd></div><div><dt>÷ 每月生活支出</dt><dd>NT$ {{ Number(wealthProfile.expense || 0).toLocaleString() }}</dd></div><div class="calculation-total"><dt>＝ 可支應月數</dt><dd>{{ wealthEmergencyMonths }} 個月</dd></div><div><dt>6 個月目標金額</dt><dd>NT$ {{ (Number(wealthProfile.expense || 0) * 6).toLocaleString() }}</dd></div></dl><p>可用現金只計入勾選的現金／活存與定存，勾選的負債會扣除。以生活支出計算，不另加貸款月付；月數無條件捨去至小數一位。{{ Number(wealthProfile.expense || 0) > 0 ? '' : '尚未填寫有效生活支出，暫顯示 0.0 個月。' }}</p></details></article>
-                        <article class="wealth-metric"><div class="wealth-metric-label">本月儲蓄率 <i>◎</i></div><strong class="private-number">{{ wealthSavingRate }}<span>%</span></strong><small :class="{ warn: wealthSavingRate < 25 }">{{ wealthMonthlyIncome <= 0 ? '請填寫有效月收入' : wealthSavingRate >= 25 ? '已達標：儲蓄率達 25%' : '目標 25%，目前 ' + wealthSavingRate + '%' }}</small><details class="cashflow-calculation"><summary>查看計算過程</summary><dl><div><dt>收入合計</dt><dd>NT$ {{ wealthMonthlyIncome.toLocaleString() }}</dd></div><div><dt>－ 生活支出</dt><dd>NT$ {{ Number(wealthProfile.expense || 0).toLocaleString() }}</dd></div><div><dt>－ 其他支出</dt><dd>NT$ {{ wealthOtherExpense.toLocaleString() }}</dd></div><div><dt>－ 已納入貸款月付</dt><dd>NT$ {{ wealthLoanPayment.toLocaleString() }}</dd></div><div class="calculation-total"><dt>＝ 本月結餘</dt><dd>NT$ {{ wealthCashflow.toLocaleString() }}</dd></div><div><dt>÷ 收入合計 × 100%</dt><dd>{{ wealthSavingRate }}%</dd></div></dl><p>收入合計＝主動收入＋股息／配息。支出會扣除生活支出、其他支出與已納入貸款月付；比例四捨五入至整數。</p></details></article>
+                        <article class="wealth-metric"><div class="wealth-metric-label">本月儲蓄率 <i>◎</i></div><strong class="private-number">{{ wealthSavingRate }}<span>%</span></strong><small :class="{ warn: wealthSavingRate < 25 }">{{ wealthMonthlyIncome <= 0 ? '請填寫有效月收入' : wealthSavingRate >= 25 ? '已達標：儲蓄率達 25%' : '目標 25%，目前 ' + wealthSavingRate + '%' }}</small><details class="cashflow-calculation"><summary>查看計算過程</summary><dl><div><dt>收入合計</dt><dd>NT$ {{ wealthMonthlyIncome.toLocaleString() }}</dd></div><div><dt>－ 生活支出</dt><dd>NT$ {{ Number(wealthProfile.expense || 0).toLocaleString() }}</dd></div><div><dt>－ 其他支出</dt><dd>NT$ {{ wealthOtherExpense.toLocaleString() }}</dd></div><div><dt>－ 貸款本息／到期利息</dt><dd>NT$ {{ wealthLoanPayment.toLocaleString() }}</dd></div><div class="calculation-total"><dt>＝ 本月結餘</dt><dd>NT$ {{ wealthCashflow.toLocaleString() }}</dd></div><div><dt>÷ 收入合計 × 100%</dt><dd>{{ wealthSavingRate }}%</dd></div></dl><p>收入合計＝主動收入＋股息／配息。一般貸款扣除月付；保單借款只在設定的付息月份扣除應付利息。比例四捨五入至整數。</p></details></article>
                         <article class="wealth-metric"><div class="wealth-metric-label">投資資產占比 <i>◇</i></div><strong>{{ wealthInvestmentRate }}<span>%</span></strong><small>用資產標籤自動掛接</small><details class="cashflow-calculation"><summary>查看計算過程</summary><dl><div v-for="account in investmentAccounts" :key="accountRenderKey(account)"><dt>{{ account.name }}</dt><dd>NT$ {{ getTwdBalance(account).toLocaleString() }}</dd></div><div class="calculation-total"><dt>股票／保單標籤合計</dt><dd>NT$ {{ wealthInvestmentAmount.toLocaleString() }}</dd></div><div><dt>÷ 總資產</dt><dd>NT$ {{ totalBankAssets.toLocaleString() }}</dd></div><div class="calculation-total"><dt>× 100% ＝ 投資占比</dt><dd>{{ wealthInvestmentRate }}%</dd></div></dl><p>這裡只看帳戶的分類標籤是否為「股票／保單」，不看帳戶名稱。你把帳戶改名後，只要標籤不變，仍會自動掛接。</p></details></article>
                     </section>
                     <section class="wealth-link-strip" aria-label="資產負債表串接資料">
@@ -819,7 +840,7 @@
                     history: JSON.parse(localStorage.getItem('f_history')) || [],
                     accountForm: { name: '', balance: null, type: 'asset', currency: 'TWD', category: 'general' },
                     accountEditing: {},
-                    loanForm: { name: '', principal: null, annualRate: null, termMonths: null, paidMonths: null, startDate: '', includeInCashflow: true },
+                    loanForm: { loanKind: 'installment', name: '', principal: null, annualRate: null, termMonths: null, paidMonths: null, startDate: '', interestPaidThrough: '', nextInterestDate: '', includeInCashflow: true },
                     loanEditing: {},
                     loansOpen: false,
                     wealthProfile: safeWealthProfile,
@@ -830,6 +851,7 @@
                     isAutoSync: true,
                     toolsOpen: false,
                     toolsCloseTimer: null,
+                    allocationChart: null,
                     trendPeriod: 'month',
                     autoSyncTimer: null,
                     indices: {},
@@ -916,8 +938,15 @@
                 trendPeriod() {
                     if (this.currentView === 'deposits') this.$nextTick(() => this.updateHistoryChart());
                 },
+                usdRate() {
+                    if (this.currentView === 'deposits') this.$nextTick(() => this.updateAllocationChart());
+                },
                 stocks: {
                     handler() { if (this.currentView === 'deposits') { this.$nextTick(() => { this.updateChart(); }); } },
+                    deep: true
+                },
+                bankAccounts: {
+                    handler() { if (this.currentView === 'deposits') this.$nextTick(() => this.updateAllocationChart()); },
                     deep: true
                 }
             },
@@ -925,7 +954,7 @@
             computed: {
                 getTwdBalance() {
                     return (acc) => {
-                        // 信貸餘額以攤還期表為唯一來源，避免舊快取 balance 與本金／利息明細不同步。
+                        // 貸款餘額以貸款設定為唯一來源，避免舊快取 balance 不同步。
                         if (acc.isLoan) return this.getLoanCalculation(acc).remainingPrincipal;
                         const rate = acc.currency === 'USD' ? this.usdRate : 1;
                         return (acc.balance || 0) * rate;
@@ -956,6 +985,9 @@
                         const meta = { cash: ['💧', '流動現金'], deposit: ['◒', '定期存款'], investment: ['↗', '股票／保單'], other: ['◇', '其他資產'], liability: ['−', '負債'] }[key];
                         return { key, icon: meta[0], label: meta[1], count: accounts.length, amount: accounts.reduce((sum, account) => sum + this.getTwdBalance(account), 0) };
                     });
+                },
+                assetPieSummaries() {
+                    return this.assetCategorySummaries.filter(item => item.key !== 'liability' && item.amount > 0);
                 },
                 availableCash() {
                     return this.bankAccounts.reduce((sum, a) => this.cashflowChecked(a)
@@ -1119,7 +1151,9 @@
                         if (account.isLoan) {
                             account.type = 'liability';
                             account.currency = 'TWD';
-                            account.paidMonths = Math.min(Math.max(1, Math.trunc(Number(account.termMonths) || 1)), Math.max(0, Math.trunc(Number(account.paidMonths) || 0)));
+                            if (!account.loanKind) account.loanKind = 'installment';
+                            if (account.loanKind !== 'policy') account.paidMonths = Math.min(Math.max(1, Math.trunc(Number(account.termMonths) || 1)), Math.max(0, Math.trunc(Number(account.paidMonths) || 0)));
+                            if (account.loanKind === 'policy' && !account.interestPaidThrough) account.interestPaidThrough = account.startDate || '';
                             account.balance = this.getLoanCalculation(account).remainingPrincipal;
                         }
                     });
@@ -1142,6 +1176,13 @@
                     const normalized = this.normalizeDateInput(loan.startDate);
                     if (!normalized) return alert('撥款日期格式請輸入 YYYY/MM/DD，例如 2026/05/28');
                     loan.startDate = normalized;
+                    if (loan.loanKind === 'policy') {
+                        const paidThrough = this.normalizeDateInput(loan.interestPaidThrough || loan.startDate);
+                        const nextInterestDate = this.normalizeDateInput(loan.nextInterestDate);
+                        if (!paidThrough || !nextInterestDate) return alert('請填寫有效的上次付息日與預計下次付息日；未曾付息請將上次付息日填為撥款日');
+                        loan.interestPaidThrough = paidThrough;
+                        loan.nextInterestDate = nextInterestDate;
+                    }
                     this.updateLoanBalance(loan);
                     const next = { ...this.loanEditing };
                     delete next[this.loanEditKey(loan)];
@@ -1176,6 +1217,19 @@
                         otherExpense: Number(current.otherExpense || 0),
                         lifeCost: Number(current.lifeCost || 0)
                     };
+                },
+                compactMoney(value) {
+                    const amount = Number(value || 0);
+                    if (Math.abs(amount) >= 100000000) return (amount / 100000000).toFixed(1).replace(/\.0$/, '') + '億';
+                    if (Math.abs(amount) >= 10000) return (amount / 10000).toFixed(1).replace(/\.0$/, '') + '萬';
+                    return Math.round(amount).toLocaleString();
+                },
+                assetCategoryColor(item) {
+                    if (!item || item.key === 'liability') return '#C77B75';
+                    const items = this.assetPieSummaries;
+                    const largest = items.length ? items.reduce((max, current) => current.amount > max.amount ? current : max, items[0]) : null;
+                    if (largest && item.key === largest.key) return '#B39A98';
+                    return { cash:'#739483', deposit:'#7F9DB4', investment:'#9189A7', other:'#A9A5B2' }[item.key] || '#A9A5B2';
                 },
                 saveData() {
                     this.normalizeAccounts();
@@ -1407,6 +1461,10 @@
                 },
                 getLoanCalculation(loan) {
                     const principal = Math.max(0, Number(loan.principal || 0));
+                    if (loan.loanKind === 'policy') {
+                        const accruedInterest = this.policyLoanAccruedInterest(loan);
+                        return { monthlyPayment: this.policyLoanCashflowPayment(loan), remainingPrincipal: principal + accruedInterest, totalLiability: principal + accruedInterest, accruedInterest, schedule: [] };
+                    }
                     const months = Math.min(1200, Math.max(1, Math.trunc(Number(loan.termMonths) || 1)));
                     const paidMonths = Math.min(months, Math.max(0, Math.trunc(Number(loan.paidMonths) || 0)));
                     const annualRate = Math.max(0, Number(loan.annualRate || 0)) / 100;
@@ -1421,6 +1479,26 @@
                     const schedule = this.buildLoanSchedule({ ...loan, principal, annualRate, termMonths: months, startDate: loanStartDate }, fixedPayment);
                     const remainingPrincipal = paidMonths ? schedule[paidMonths - 1].remainingPrincipal : principal;
                     return { monthlyPayment: fixedPayment, remainingPrincipal: Math.max(0, remainingPrincipal), schedule };
+                },
+                policyLoanInterestBetween(loan, endDateValue) {
+                    const principal = Math.max(0, Number(loan.principal || 0));
+                    const annualRate = Math.max(0, Number(loan.annualRate || 0)) / 100;
+                    const baseValue = this.normalizeDateInput(loan.interestPaidThrough || loan.startDate);
+                    const endValue = this.normalizeDateInput(endDateValue);
+                    if (!principal || !annualRate || !baseValue || !endValue) return 0;
+                    const start = new Date(`${baseValue}T00:00:00Z`);
+                    const end = new Date(`${endValue}T00:00:00Z`);
+                    const days = Math.max(0, Math.floor((end - start) / 86400000));
+                    return Math.round(principal * annualRate * days / 365);
+                },
+                policyLoanAccruedInterest(loan) {
+                    return this.policyLoanInterestBetween(loan, this.localToday());
+                },
+                policyLoanCashflowPayment(loan) {
+                    if (loan.loanKind !== 'policy' || loan.includeInCashflow === false) return 0;
+                    const due = this.normalizeDateInput(loan.nextInterestDate);
+                    if (!due || due.slice(0, 7) !== this.localToday().slice(0, 7)) return 0;
+                    return this.policyLoanInterestBetween(loan, due);
                 },
                 loanPaymentDate(startDate, offset) {
                     const lastDay = new Date(Date.UTC(startDate.getUTCFullYear(), startDate.getUTCMonth() + offset + 1, 0)).getUTCDate();
@@ -1445,19 +1523,28 @@
                     }
                     return schedule;
                 },
-                loanMonthlyPayment(loan) { const next = this.loanNextInstallment(loan); return next.principal + next.interest; },
+                loanMonthlyPayment(loan) { if (loan.loanKind === 'policy') return this.policyLoanCashflowPayment(loan); const next = this.loanNextInstallment(loan); return next.principal + next.interest; },
                 loanNextInstallment(loan) { const calc = this.getLoanCalculation(loan); return calc.remainingPrincipal > 0 ? (calc.schedule[Math.max(0, Math.trunc(Number(loan.paidMonths) || 0))] || { principal: 0, interest: 0 }) : { principal: 0, interest: 0 }; },
                 addLoan() {
-                    if (!this.loanForm.name || !this.loanForm.principal || !this.loanForm.termMonths) return alert('請填寫貸款名稱、原始本金與總期數');
+                    if (!this.loanForm.name || !this.loanForm.principal) return alert('請填寫貸款名稱與本金');
                     this.normalizeLoanFormDate();
-                    if (!this.validDateString(this.loanForm.startDate) || !Number.isInteger(Number(this.loanForm.termMonths)) || Number(this.loanForm.termMonths) < 1 || Number(this.loanForm.termMonths) > 1200 || !Number.isInteger(Number(this.loanForm.paidMonths || 0)) || Number(this.loanForm.paidMonths || 0) < 0 || Number(this.loanForm.paidMonths || 0) > Number(this.loanForm.termMonths) || Number(this.loanForm.principal) <= 0 || Number(this.loanForm.annualRate) < 0) return alert('請填寫撥款日期、有效本金及整數期數');
+                    const isPolicy = this.loanForm.loanKind === 'policy';
+                    if (!this.validDateString(this.loanForm.startDate) || Number(this.loanForm.principal) <= 0 || Number(this.loanForm.annualRate) < 0) return alert('請填寫有效的撥款日期、本金與年利率');
+                    if (!isPolicy && (!Number.isInteger(Number(this.loanForm.termMonths)) || Number(this.loanForm.termMonths) < 1 || Number(this.loanForm.termMonths) > 1200 || !Number.isInteger(Number(this.loanForm.paidMonths || 0)) || Number(this.loanForm.paidMonths || 0) < 0 || Number(this.loanForm.paidMonths || 0) > Number(this.loanForm.termMonths))) return alert('請填寫有效的整數期數');
+                    if (isPolicy) {
+                        this.loanForm.interestPaidThrough = this.normalizeDateInput(this.loanForm.interestPaidThrough || this.loanForm.startDate);
+                        this.loanForm.nextInterestDate = this.normalizeDateInput(this.loanForm.nextInterestDate);
+                        if (!this.loanForm.interestPaidThrough || !this.loanForm.nextInterestDate) return alert('請填寫上次付息日與預計下次付息日；未曾付息請將上次付息日填為撥款日');
+                        this.loanForm.termMonths = null;
+                        this.loanForm.paidMonths = null;
+                    }
                     const newLoan = { ...this.loanForm };
                     const calculation = this.getLoanCalculation(newLoan);
                     this.bankAccounts.push({ name: this.loanForm.name, balance: calculation.remainingPrincipal, type: 'liability', currency: 'TWD', isLoan: true, ...newLoan });
-                    this.loanForm = { name: '', principal: null, annualRate: null, termMonths: null, paidMonths: null, startDate: '', includeInCashflow: true };
+                    this.loanForm = { loanKind: 'installment', name: '', principal: null, annualRate: null, termMonths: null, paidMonths: null, startDate: '', interestPaidThrough: '', nextInterestDate: '', includeInCashflow: true };
                     this.saveData();
                 },
-                updateLoanBalance(loan) { const term = Math.min(1200, Math.max(1, Math.trunc(Number(loan.termMonths) || 1))); loan.termMonths = term; loan.principal = Math.max(0, Number(loan.principal || 0)); loan.annualRate = Math.max(0, Number(loan.annualRate || 0)); loan.paidMonths = Math.min(term, Math.max(0, Math.trunc(Number(loan.paidMonths) || 0))); const normalized = this.normalizeDateInput(loan.startDate); if (normalized) loan.startDate = normalized; loan.balance = this.getLoanCalculation(loan).remainingPrincipal; this.saveData(); },
+                updateLoanBalance(loan) { loan.principal = Math.max(0, Number(loan.principal || 0)); loan.annualRate = Math.max(0, Number(loan.annualRate || 0)); if (loan.loanKind !== 'policy') { const term = Math.min(1200, Math.max(1, Math.trunc(Number(loan.termMonths) || 1))); loan.termMonths = term; loan.paidMonths = Math.min(term, Math.max(0, Math.trunc(Number(loan.paidMonths) || 0))); } const normalized = this.normalizeDateInput(loan.startDate); if (normalized) loan.startDate = normalized; loan.balance = this.getLoanCalculation(loan).remainingPrincipal; this.saveData(); },
                 removeAccount(idx) {
                     if (confirm('確定移除此帳戶？')) {
                         this.bankAccounts.splice(idx, 1);
@@ -1600,7 +1687,7 @@
                         const balance = asNumber(cell(row, '金額'));
                         if (!name || balance === 0) return null;
                         const typeValue = String(cell(row, '帳戶類型') || '資產').trim();
-                        const isLoan = asBoolean(cell(row, '信貸'));
+                        const isLoan = asBoolean(cell(row, '貸款')) || asBoolean(cell(row, '信貸'));
                         const account = {
                             name,
                             type: typeValue === '負債' || typeValue === 'liability' ? 'liability' : 'asset',
@@ -1612,11 +1699,14 @@
                             isLoan
                         };
                         if (isLoan) {
+                            account.loanKind = String(cell(row, '貸款類型') || '一般分期').includes('保單') ? 'policy' : 'installment';
                             account.principal = asNumber(cell(row, '原始本金'));
                             account.annualRate = asNumber(cell(row, '年利率(%)'));
                             account.termMonths = asNumber(cell(row, '總期數'));
                             account.paidMonths = asNumber(cell(row, '已繳期數'));
                             account.startDate = this.readExcelDate(cell(row, '撥款日')) || '2026-05-28';
+                            account.interestPaidThrough = this.readExcelDate(cell(row, '上次付息日')) || this.readExcelDate(cell(row, '利息已繳至')) || account.startDate;
+                            account.nextInterestDate = this.readExcelDate(cell(row, '預計下次付息日')) || this.readExcelDate(cell(row, '下次付息日'));
                             account.includeInCashflow = asBoolean(cell(row, '月付納入現金流'));
                         }
                         return account;
@@ -1679,9 +1769,9 @@
                         });
                     }
 
-                    // 新版完整備份：帳戶設定與信貸欄位可原樣匯回。
+                    // 新版完整備份：帳戶設定與貸款欄位可原樣匯回。
                     const wb = XLSX.utils.book_new();
-                    const accountHeaders = ['帳戶名稱', '帳戶類型', '分類', '幣別', '金額', '納入可用現金', '信貸', '原始本金', '年利率(%)', '總期數', '已繳期數', '撥款日', '月付納入現金流', '帳戶ID'];
+                    const accountHeaders = ['帳戶名稱', '帳戶類型', '分類', '幣別', '金額', '納入可用現金', '貸款', '貸款類型', '原始本金', '年利率(%)', '總期數', '已繳期數', '撥款日', '上次付息日', '預計下次付息日', '月付納入現金流', '帳戶ID'];
                     const accountRows = this.bankAccounts.map(account => [
                         account.name,
                         account.type === 'liability' ? '負債' : '資產',
@@ -1690,16 +1780,19 @@
                         account.isLoan ? this.getTwdBalance(account) : Number(account.balance || 0),
                         account.checked ? '是' : '否',
                         account.isLoan ? '是' : '否',
+                        account.isLoan ? (account.loanKind === 'policy' ? '保單借款' : '一般分期') : '',
                         account.isLoan ? Number(account.principal || 0) : '',
                         account.isLoan ? Number(account.annualRate || 0) : '',
                         account.isLoan ? Number(account.termMonths || 0) : '',
                         account.isLoan ? Number(account.paidMonths || 0) : '',
                         account.isLoan ? (account.startDate || '') : '',
+                        account.isLoan && account.loanKind === 'policy' ? (account.interestPaidThrough || account.startDate || '') : '',
+                        account.isLoan && account.loanKind === 'policy' ? (account.nextInterestDate || '') : '',
                         account.isLoan && account.includeInCashflow !== false ? '是' : '否',
                         account.id || (account.id = crypto.randomUUID())
                     ]);
                     const accountsSheet = XLSX.utils.aoa_to_sheet([accountHeaders, ...accountRows]);
-                    accountsSheet['!cols'] = [18, 12, 14, 9, 16, 15, 9, 16, 12, 11, 11, 14, 17].map(wch => ({ wch }));
+                    accountsSheet['!cols'] = [18, 12, 14, 9, 16, 15, 9, 13, 16, 12, 11, 11, 14, 14, 14, 17, 38].map(wch => ({ wch }));
                     XLSX.utils.book_append_sheet(wb, accountsSheet, '帳戶資料');
 
                     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([
@@ -1812,6 +1905,41 @@
                 updateChart() {
                     this.$nextTick(() => {
                         this.updateHistoryChart();
+                        this.updateAllocationChart();
+                    });
+                },
+                updateAllocationChart() {
+                    const ctx = this.$refs.allocationChartRef;
+                    if (!ctx || typeof Chart === 'undefined') return;
+                    if (this.allocationChart) this.allocationChart.destroy();
+                    const items = this.assetPieSummaries;
+                    const hasAssets = items.length > 0;
+                    this.allocationChart = new Chart(ctx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: hasAssets ? items.map(item => item.label) : ['尚無資產'],
+                            datasets: [{
+                                data: hasAssets ? items.map(item => item.amount) : [1],
+                                backgroundColor: hasAssets ? items.map(item => this.assetCategoryColor(item)) : ['#DED7C9'],
+                                borderColor: '#FFFDF9', borderWidth: 4, hoverOffset: 3
+                            }]
+                        },
+                        options: {
+                            responsive:true, maintainAspectRatio:false, cutout:'68%',
+                            plugins:{
+                                legend:{ display:false },
+                                tooltip:{
+                                    enabled:hasAssets,
+                                    callbacks:{
+                                        label:(context) => {
+                                            const value = Number(context.raw || 0);
+                                            const percent = this.totalBankAssets > 0 ? Math.round(value / this.totalBankAssets * 100) : 0;
+                                            return ` ${context.label}：NT$ ${value.toLocaleString()}（${percent}%）`;
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     });
                 },
                 updateHistoryChart() {
