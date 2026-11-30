@@ -288,12 +288,6 @@
 
         /* Asset ledger: the same calm, editorial visual language as Wealth Path */
         .asset-ledger-shell { max-width: 1400px; margin: 0 auto; }
-        .asset-funding-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
-        .asset-funding-card { border:1px solid #DED7C9; border-radius:15px; background:#FFFDF9; padding:16px 18px; }
-        .asset-funding-card span { display:block; color:#58716A; font-size:11px; font-weight:900; }
-        .asset-funding-card strong { display:block; margin-top:7px; color:#173B36; font-size:21px; font-weight:900; font-variant-numeric:tabular-nums; }
-        .asset-funding-card small { display:block; margin-top:5px; color:#82918B; font-size:9px; font-weight:800; line-height:1.5; }
-        .asset-funding-card.leveraged strong { color:#6F6BB3; }
         .account-selection-head { display:flex; align-items:center; gap:12px; min-height:43px; padding:9px 24px; border-bottom:1px solid #ECE5D9; background:#F8F5EE; color:#58716A; font-size:10px; font-weight:900; letter-spacing:.04em; }
         .account-selection-head .drag-space { width:22px; flex:0 0 22px; }
         .account-selection-title { width:68px; flex:0 0 68px; text-align:center; }
@@ -307,8 +301,24 @@
         .asset-ledger-intro h2 { position:relative; z-index:1; color:#fff; font-size:26px; line-height:1.22; font-weight:900; letter-spacing:-.055em; margin:8px 0 3px; }
         .asset-ledger-intro h2 em { color:#F1C66E; font-family:Georgia,serif; font-weight:700; }
         .asset-ledger-intro p { position:relative; z-index:1; color:#D5E2DD; margin:0; font-size:12px; font-weight:700; }
-        .asset-net-amount { position:relative; z-index:1; display:flex; align-items:baseline; gap:8px; margin-top:17px; }.asset-net-amount span { color:#D5E2DD; font-size:11px; font-weight:800; }.asset-net-amount strong { color:#fff; font:500 27px 'JetBrains Mono',monospace; letter-spacing:-.07em; }
-        .asset-ledger-summary { display:grid; grid-template-columns:1fr 1fr; gap:12px; }.asset-summary-card { min-height:89px; padding:16px 17px; border:1px solid #DED7C9; border-radius:16px; background:#FFFDF9; }.asset-summary-card b { display:block; color:#58716A; font-size:11px; font-weight:900; }.asset-summary-card strong { display:block; color:#173B36; font:500 22px 'JetBrains Mono',monospace; letter-spacing:-.07em; margin-top:8px; }.asset-summary-card strong.negative { color:#C85D5C; }.asset-summary-card small { display:block; color:#74867F; font-size:10px; font-weight:800; margin-top:5px; }
+        .asset-net-amount { position:relative; z-index:1; display:flex; align-items:baseline; gap:8px; margin-top:17px; }
+        .asset-net-amount span { color:#D5E2DD; font-size:11px; font-weight:800; }
+        .asset-net-amount strong { color:#fff; font:500 27px 'JetBrains Mono',monospace; letter-spacing:-.07em; }
+        .asset-ledger-summary { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+        .asset-summary-card { min-height:89px; padding:16px 17px; border:1px solid #DED7C9; border-radius:16px; background:#FFFDF9; }
+        .asset-summary-card b { display:block; color:#58716A; font-size:11px; font-weight:900; }
+        .asset-summary-card strong { display:block; color:#173B36; font:500 22px 'JetBrains Mono',monospace; letter-spacing:-.07em; margin-top:8px; }
+        .asset-summary-card strong.negative { color:#C85D5C; }
+        .asset-summary-card small { display:block; color:#74867F; font-size:10px; font-weight:800; margin-top:5px; }
+        @media (max-width: 900px) { .asset-ledger-hero { grid-template-columns:1fr; }.asset-ledger-intro { min-height:174px; } }
+        @media (max-width: 700px) {
+            .asset-ledger-intro { padding:22px; min-height:0; }
+            .asset-ledger-intro h2 { font-size:27px; }.asset-ledger-intro p { line-height:1.7; }
+            .asset-net-amount { flex-wrap:wrap; gap:4px; }.asset-net-amount span { width:100%; }
+            .asset-net-amount strong { font-size:clamp(22px, 6.4vw, 30px); overflow-wrap:anywhere; }
+            .asset-ledger-summary { gap:10px; }.asset-summary-card { padding:13px 11px; min-width:0; }
+            .asset-summary-card strong { font-size:clamp(14px, 4vw, 22px); letter-spacing:-.025em !important; overflow-wrap:anywhere; }
+        }
         .asset-trend-card { background:#FFFDF9 !important; border-color:#DED7C9 !important; border-radius:17px !important; box-shadow:none !important; }
         .asset-trend-card h3 { color:#173B36 !important; }.asset-trend-card .trend-subtitle { color:#58716A !important; }.asset-periods { background:#F1EEE6 !important; border-color:#E5DED0 !important; }.asset-record-btn { border-color:#DED7C9 !important; color:#173B36 !important; background:#FFFDF9 !important; }
         .asset-balance-card { border-color:#DED7C9 !important; border-radius:17px !important; box-shadow:none !important; }.asset-balance-title { background:#FFFDF9 !important; border-color:#ECE5D9 !important; }.asset-balance-title h2 { color:#173B36 !important; font-size:21px !important; }.asset-balance-title p { color:#58716A !important; }.asset-net-label { color:#C48D2C !important; }.asset-net-value { color:#173B36 !important; }
@@ -317,11 +327,7 @@
         .asset-add-row { background:#F3EFE6 !important; border-top:1px solid #E4DCCD; }.asset-add-row input,.asset-add-row select { border-color:#DED7C9 !important; }.asset-add-row button { background:#173B36 !important; color:#fff !important; border-color:#173B36 !important; }
         .asset-loan-card { border-color:#DED7C9 !important; border-radius:17px !important; box-shadow:none !important; background:#FFFDF9 !important; }.asset-loan-head { background:#FFFDF9 !important; border-color:#ECE5D9 !important; }.asset-loan-head h3 { color:#173B36 !important; font-size:15px !important; }.asset-loan-head p { color:#58716A !important; }.asset-loan-card .edit-input { border-color:#DED7C9 !important; }.asset-loan-card .edit-input:focus { border-color:#D9A948 !important; }.asset-loan-form { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; padding:18px; background:#FBFAF6; border-bottom:1px solid #ECE5D9; }.asset-loan-field { display:flex; flex-direction:column; gap:6px; color:#58716A; font-size:11px; font-weight:900; }.asset-loan-field input { min-height:44px; background:#fff; border-radius:10px; font-size:13px !important; }.asset-loan-footer { display:flex; align-items:center; gap:14px; padding:14px 18px; background:#F3EFE6; border-bottom:1px solid #ECE5D9; }.asset-loan-preview { color:#58716A; font-size:12px; font-weight:800; }.asset-loan-preview b { color:#173B36; font-weight:900; }.asset-loan-add-btn { margin-left:auto; min-height:40px; border-radius:10px; background:#173B36; color:#fff; padding:0 17px; font-size:12px; font-weight:900; }.asset-loan-list { display:grid; gap:10px; padding:14px; background:#FFFDF9; }.asset-loan-item { display:grid; grid-template-columns:minmax(240px,.95fr) minmax(0,1.35fr) minmax(300px,1.1fr); gap:14px; align-items:center; border:1px solid #ECE5D9 !important; border-radius:13px; background:#FFFDF9; padding:14px; }.asset-loan-name { color:#173B36; font-size:15px; font-weight:900; }.asset-loan-name small { display:block; margin-top:4px; color:#82918B; font-size:10px; font-weight:800; }.asset-loan-name-input { width:100%; border:0; border-bottom:1px solid #DED7C9; background:transparent; color:#173B36 !important; font-size:15px !important; font-weight:900 !important; outline:none; padding:0 0 4px; }.asset-loan-meta-edit { display:flex !important; flex-wrap:wrap; align-items:center; gap:5px 7px; }.asset-loan-inline-input { width:72px; min-height:26px !important; border:1px solid #DED7C9; border-radius:7px; background:#fff; color:#173B36; font-size:11px !important; font-weight:900; padding:2px 6px; }.asset-loan-inline-date { width:102px; }.asset-loan-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }.asset-loan-stat { min-height:54px; border-radius:10px; background:#F8F6F1; padding:9px 10px; }.asset-loan-stat span { display:block; color:#74867F; font-size:10px; font-weight:900; }.asset-loan-stat b { display:block; margin-top:5px; color:#173B36; font-size:13px; font-weight:900; overflow-wrap:anywhere; }.asset-loan-stat.danger b { color:#EF476F; }.asset-loan-stat-input { width:100%; margin-top:4px; border:0; background:transparent; color:#EF476F; font-size:15px !important; font-weight:900; outline:none; }.asset-loan-controls { display:flex; align-items:center; justify-content:flex-end; gap:9px; color:#58716A; font-size:11px; font-weight:800; }.asset-loan-controls label { display:flex; align-items:center; gap:6px; white-space:nowrap; }.asset-loan-controls .edit-input { width:112px; min-height:38px; border-radius:9px; }.asset-loan-controls .period-input { width:64px; text-align:center; }.asset-loan-edit-btn { min-height:36px; border:1px solid #DED7C9; border-radius:9px; background:#FFFDF9; color:#173B36; padding:0 13px; font-size:11px; font-weight:900; }.asset-loan-edit-btn.primary { background:#173B36; color:#fff; border-color:#173B36; }
         .loan-date-combo { display:flex; align-items:center; gap:6px; }.loan-date-combo > input[type="text"] { flex:1 1 auto; min-width:0; }.loan-date-picker { position:relative; flex:0 0 auto; width:36px; height:36px; border:1px solid #DED7C9; border-radius:9px; background:#FFFDF9; color:#173B36; display:grid; place-items:center; font-size:15px; cursor:pointer; overflow:hidden; }.loan-date-picker input[type="date"] { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
-        @media (max-width: 900px) { .asset-ledger-hero { grid-template-columns:1fr; }.asset-ledger-intro { min-height:174px; } }
-        @media (max-width: 520px) { .asset-ledger-intro { padding:23px; }.asset-ledger-summary { gap:9px; }.asset-summary-card { padding:13px; }.asset-summary-card strong { font-size:18px; } }
         @media (max-width: 700px) {
-            .asset-funding-summary { grid-template-columns:1fr; gap:9px; }
-            .asset-funding-card { padding:14px; }
             body { padding:12px !important; padding-bottom:max(20px, env(safe-area-inset-bottom)) !important; }
             #app { height:auto !important; min-height:100dvh; }
             #app > main { overflow:visible; }
@@ -331,12 +337,6 @@
             .data-tools summary { min-height:44px; display:flex; align-items:center; }
             .data-tools-panel { max-width:calc(100vw - 32px); }.data-tool { min-height:44px; }
             .asset-ledger-shell { padding-bottom:24px !important; }
-            .asset-ledger-intro { padding:22px; min-height:0; }
-            .asset-ledger-intro h2 { font-size:27px; }.asset-ledger-intro p { line-height:1.7; }
-            .asset-net-amount { flex-wrap:wrap; gap:4px; }.asset-net-amount span { width:100%; }
-            .asset-net-amount strong { font-size:clamp(22px, 6.4vw, 30px); overflow-wrap:anywhere; }
-            .asset-ledger-summary { gap:10px; }.asset-summary-card { padding:13px 11px; min-width:0; }
-            .asset-summary-card strong { font-size:clamp(14px, 4vw, 22px); letter-spacing:-.025em !important; overflow-wrap:anywhere; }
             .asset-trend-card { height:300px !important; padding:16px 12px !important; }
             .asset-trend-card > div:first-child { flex-wrap:wrap; gap:12px; }
             .asset-trend-card > div:first-child > div:last-child { width:100%; justify-content:space-between; }
@@ -447,12 +447,17 @@
                     <button @click="$refs.excelInput.click()" class="data-tool" title="匯入 Excel 並取代目前資料">
                         <i class="fa-solid fa-file-import"></i> 匯入 Excel 並取代目前資料
                     </button>
+                    <input type="file" ref="restoreAccountsInput" @change="restoreCurrentAccounts" class="hidden" accept=".xlsx">
+                    <button @click="$refs.restoreAccountsInput.click()" class="data-tool"><i class="fa-solid fa-file-import"></i> 只還原目前帳戶</button>
+                    <input ref="ownFundsBackfillFile" type="file" accept=".xlsx" class="hidden" @change="importOwnFundsBackfill">
+                    <button @click="$refs.ownFundsBackfillFile.click()" class="data-tool"><i class="fa-solid fa-file-import"></i> 匯入 Excel 歷史補登</button>
+                    <span v-if="ownFundsBackfillStatus" role="status" class="block px-2 text-xs text-[#58716A]">{{ ownFundsBackfillStatus }}</span>
                     <button @click="exportExcel" class="data-tool" title="匯出 Excel">
                         <i class="fa-solid fa-file-export"></i> 匯出 Excel（完整備份）
                     </button>
                     <div class="data-tools-divider"></div>
                     <button @click="downloadFromFirebase(false)" class="data-tool" title="手動下載最新雲端資料"><i class="fa-solid fa-cloud-arrow-down"></i> 雲端下載</button>
-                    <button @click="uploadToFirebase(false)" class="data-tool" title="強制將目前資料覆蓋至雲端"><i class="fa-solid fa-cloud-arrow-up"></i> 雲端上傳</button>
+                    <button @click="uploadToFirebase(false)" class="data-tool" title="同步目前資料至雲端"><i class="fa-solid fa-cloud-arrow-up"></i> 雲端上傳</button>
                     <div class="data-tools-divider"></div>
                     <button v-if="!currentUser" @click="loginWithGoogle" class="data-tool"><i class="fa-brands fa-google text-red-500"></i> 登入同步</button>
                     <template v-else>
@@ -460,7 +465,7 @@
                         <button @click="isAutoSync = !isAutoSync" class="data-tool"><i class="fa-solid fa-rotate"></i>{{ isAutoSync ? '停用自動同步' : '啟用自動同步' }}</button>
                         <button @click="logout" class="data-tool text-rose-500"><i class="fa-solid fa-right-from-bracket"></i>登出</button>
                     </template>
-                    <div v-if="isSyncing" class="px-2 pt-2 text-[10px] font-bold text-[#A76B53]">{{ syncStatus || '同步中…' }}</div>
+                    <div v-if="isSyncing || syncStatus" role="status" class="px-2 pt-2 text-[10px] font-bold text-[#A76B53]">{{ syncStatus || '同步中…' }}</div>
                 </div>
             </details>
             </div>
@@ -479,7 +484,7 @@
                             <div class="asset-ledger-kicker">PERSONAL BALANCE SHEET · LIVE</div>
                             <h2>看見每一筆資產，<br><em>讓財富更有方向。</em></h2>
                             <p>帳戶、投資與負債同步整理，淨資產會隨你的更新即時變動。</p>
-                            <div class="asset-net-amount"><span>目前個人淨值</span><strong class="private-number">NT$ {{ myNetAssets.toLocaleString() }}</strong></div>
+                            <div class="asset-net-amount"><span>自有資金淨值</span><strong class="private-number">NT$ {{ ownFundsNetTotal.toLocaleString() }}</strong></div>
                         </article>
                         <section class="asset-ledger-summary" aria-label="資產摘要">
                             <article class="asset-summary-card"><b>總資產</b><strong class="private-number">NT$ {{ totalBankAssets.toLocaleString() }}</strong><small>所有資產帳戶</small></article>
@@ -489,19 +494,23 @@
                         </section>
                     </section>
 
-                    <section class="asset-funding-summary" aria-label="資金來源摘要">
-                        <article class="asset-funding-card"><span>自有資金淨值</span><strong class="private-number">NT$ {{ ownFundsNetTotal.toLocaleString() }}</strong><small>已勾選資產－已勾選負債</small></article>
-                        <article class="asset-funding-card"><span>借款投資資產</span><strong class="private-number">NT$ {{ borrowedInvestmentAssetTotal.toLocaleString() }}</strong><small>未勾選「自有」的資產合計</small></article>
-                        <article class="asset-funding-card leveraged"><span>借款投資淨值</span><strong v-if="borrowedInvestmentAssetTotal > 0 || investmentLoanTotal === 0" class="private-number">NT$ {{ leveragedInvestmentNet.toLocaleString() }}</strong><strong v-else>待設定</strong><small>{{ borrowedInvestmentAssetTotal > 0 || investmentLoanTotal === 0 ? '未勾選自有的資產－未勾選自有的貸款' : '請先將借款購入的資產取消「自有」勾選' }}</small></article>
-                    </section>
-
                     <div class="asset-trend-card glass rounded-md p-5 flex flex-col shadow-sm h-64 shrink-0 border-[#EAE8E3] overflow-hidden">
                         <div class="flex justify-between items-center mb-3">
-                            <div><h3 class="text-[10px] font-black text-[#999] uppercase tracking-widest">個人淨資產趨勢 (Net Asset Trend)</h3><p class="trend-subtitle text-[9px] font-bold text-[#9AA49F] mt-1">以各區間最後一筆結餘呈現</p></div>
+                            <div>
+                                <h3 class="text-[10px] font-black text-[#999] uppercase tracking-widest">{{ trendTitle }}</h3>
+                                <p class="trend-subtitle text-[9px] font-bold text-[#9AA49F] mt-1">{{ trendMetric === 'own' ? '已勾選資產減已勾選負債，取各區間最後一筆可核算紀錄' : '總資產減總負債，顯示各區間最後一筆紀錄' }}</p>
+                            </div>
                             <div class="flex items-center gap-2"><div class="asset-periods flex p-1 rounded-md bg-[#F2F0EA] border border-[#EAE8E3]"><button v-for="period in [{ key: 'day', label: '日' }, { key: 'month', label: '月' }, { key: 'year', label: '年' }]" :key="period.key" @click="trendPeriod = period.key" class="px-2.5 py-1 rounded text-[10px] font-black transition-all" :class="trendPeriod === period.key ? 'bg-white text-[#173B36] shadow-sm' : 'text-[#7B8983]'">{{ period.label }}</button></div><button @click="recordHistory" class="asset-record-btn bg-white border border-[#EAE8E3] text-[#333] px-3 py-1.5 rounded-md text-[9px] font-black hover:bg-[#FAF9F6] transition-all shadow-sm">紀錄今日結餘</button></div>
                         </div>
-                        <div class="flex-1 min-h-0 overflow-hidden">
-                            <canvas ref="historyChartRef"></canvas>
+                        <div class="flex-1 min-h-0 flex flex-col items-start">
+                            <div class="asset-periods inline-flex p-1 mb-2 rounded-md border" role="group" aria-label="淨資產趨勢類型">
+                                <button type="button" @click="trendMetric = 'overall'" :aria-pressed="trendMetric === 'overall'" :class="trendMetric === 'overall' ? 'bg-white text-[#173B36] shadow-sm' : 'text-[#58716A]'" class="px-2.5 py-1.5 rounded text-xs font-bold">整體淨資產</button>
+                                <button type="button" @click="trendMetric = 'own'" :aria-pressed="trendMetric === 'own'" :class="trendMetric === 'own' ? 'bg-white text-[#173B36] shadow-sm' : 'text-[#58716A]'" class="px-2.5 py-1.5 rounded text-xs font-bold">自有淨資產</button>
+                            </div>
+                            <div class="flex-1 min-h-0 w-full relative">
+                                <canvas ref="historyChartRef" role="img" :aria-label="trendTitle"></canvas>
+                                <p v-if="!trendSeries.some(item => item.value !== null)" class="absolute inset-0 grid place-items-center text-center text-xs font-bold text-[#58716A] bg-[#FFFDF9]" role="status">{{ trendMetric === 'own' ? '目前沒有自有淨資產紀錄' : '目前沒有整體淨資產紀錄' }}</p>
+                            </div>
                         </div>
                     </div>
 
@@ -521,10 +530,9 @@
                                 </div>
                                 <div class="text-right">
                                     <span
-                                        class="asset-net-label text-[10px] font-black text-indigo-500 uppercase tracking-widest block mb-1">個人淨值
-                                        (My Net)</span>
+                                        class="asset-net-label text-[10px] font-black text-indigo-500 uppercase tracking-widest block mb-1">自有資金淨值</span>
                                     <span class="asset-net-value text-2xl font-bold tracking-wide mono text-[#333] private-number">NT$ {{
-                                        myNetAssets.toLocaleString() }}</span>
+                                        ownFundsNetTotal.toLocaleString() }}</span>
                                 </div>
                             </div>
 
@@ -556,7 +564,7 @@
                                                 <button type="button" class="account-drag-handle" draggable="true" @dragstart.stop="dragStart($event, idx)" @dragend="dragEnd" title="拖曳排序" aria-label="拖曳排序">⠿</button>
                                                 <label class="account-check-cell"><input type="checkbox" :checked="cashflowChecked(acc)" @change="setCashflowChecked(acc, $event.target.checked)" :aria-label="`將 ${acc.name} 納入可用現金`" :title="cashflowEligibleForAvailableCash(acc) || acc.type === 'liability' ? '勾選後納入財富五階段的可用現金與緊急預備金計算' : '只有現金／活存與定存可納入緊急預備金'"
                                                     :disabled="acc.type === 'asset' && !['cash', 'deposit'].includes(accountCategoryMeta(acc).key)" class="rounded border-slate-300 text-[#333] focus:ring-indigo-500 disabled:opacity-30"></label>
-                                                <label class="account-check-cell" :title="acc.type === 'asset' ? (acc.ownFunds !== false ? '此資產計入自有資金淨值' : '此資產視為借款投資資產') : (acc.ownFunds === true ? '此負債會從自有資金淨值扣除' : '此負債不計入自有資金淨值')"><input type="checkbox" :checked="acc.type === 'asset' ? acc.ownFunds !== false : acc.ownFunds === true" @change="setOwnFunds(acc, $event.target.checked)" :aria-label="`將 ${acc.name} 納入自有資金計算`"></label>
+                                                <label class="account-check-cell" :title="acc.type === 'asset' ? (acc.ownFunds !== false ? '此資產計入自有資金淨值' : '此資產視為借款投資資產') : (acc.ownFunds === true ? '此負債會從自有資金淨值扣除' : '此負債不計入自有資金淨值')"><input type="checkbox" :checked="isOwnFundsAccount(acc)" @change="setOwnFunds(acc, $event.target.checked)" :aria-label="`將 ${acc.name} 納入自有資金計算`"></label>
                                                 <div class="w-7 h-7 rounded-md flex items-center justify-center text-xs"
                                                     :class="acc.type === 'asset' ? 'bg-emerald-100 text-emerald-600' : 'bg-rose-100 text-rose-600'">
                                                     {{ acc.type === 'asset' ? '🏦' : '💳' }}
@@ -765,7 +773,7 @@
                     <section class="wealth-link-strip" aria-label="資產負債表串接資料">
                         <div class="wealth-link-item"><b>可用現金　NT$ {{ availableCash.toLocaleString() }}</b><span>勾選的現金／定存，扣除勾選的負債</span></div>
                         <div class="wealth-link-item"><b>總負債　NT$ {{ totalLiabilities.toLocaleString() }}</b><span>已掛接所有負債帳戶</span></div>
-                        <div class="wealth-link-item"><b>淨資產　NT$ {{ myNetAssets.toLocaleString() }}</b><span>總資產扣除總負債</span></div>
+                        <div class="wealth-link-item"><b>整體淨資產　NT$ {{ myNetAssets.toLocaleString() }}</b><span>總資產扣除總負債</span></div>
                         <div class="wealth-link-item"><b>目前判斷　{{ wealthStageReason }}</b><span>資產負債表會即時更新此結果</span></div>
                     </section>
                     <section class="wealth-main-grid">
@@ -871,6 +879,20 @@
                 try { safeWealthTasks = JSON.parse(localStorage.getItem('f_wealth_tasks')) || safeWealthTasks; } catch (e) { }
 
 
+                const readStoredJson = (key, fallback, valid) => {
+                    try {
+                        const value = JSON.parse(localStorage.getItem(key));
+                        return valid(value) ? value : fallback;
+                    } catch (_) { return fallback; }
+                };
+                const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+                const history = readStoredJson('f_history', [], Array.isArray);
+                const historicalReviewChoices = readStoredJson('f_history_own_choices', {}, isObject);
+                const syncState = readStoredJson('f_assets_sync_state', {
+                    uid: '', revision: null,
+                    dirty: !!localStorage.getItem('f_banks') || history.length > 0 || Object.keys(historicalReviewChoices).length > 0 || !!localStorage.getItem('f_history_own_rate')
+                }, value => isObject(value) && typeof value.uid === 'string' && typeof value.dirty === 'boolean');
+
                 return {
                     currentView: safeLastView === 'wealth' ? 'wealth' : 'deposits',
                     cash: safeCash,
@@ -878,7 +900,14 @@
                     depositLogs: safeLogs,
                     reconcileForm: safeReconcile,
                     bankAccounts: safeBankAccounts,
-                    history: JSON.parse(localStorage.getItem('f_history')) || [],
+                    history,
+                    historicalReviewChoices,
+                    syncState,
+                    syncEditVersion: 0,
+                    syncStatus: '',
+                    isSyncing: false,
+                    historicalReviewRate: Number(localStorage.getItem('f_history_own_rate')) || '',
+                    ownFundsBackfillStatus: '',
                     accountForm: { name: '', balance: null, type: 'asset', currency: 'TWD', category: 'general' },
                     accountEditing: {},
                     loanForm: { loanKind: 'installment', name: '', principal: null, annualRate: null, termMonths: null, paidMonths: null, startDate: '', interestPaidThrough: '', nextInterestDate: '', includeInCashflow: true },
@@ -895,6 +924,7 @@
                     dividendModalOpen: false,
                     allocationChart: null,
                     trendPeriod: 'month',
+                    trendMetric: 'overall',
                     autoSyncTimer: null,
                     indices: {},
                     draggingIdx: null,
@@ -914,49 +944,27 @@
                         .then(() => console.log('Service Worker Registered'));
                 }
                 this.wealthProfile = this.normalizeWealthProfile(this.wealthProfile);
-                if (this.normalizeAccounts()) this.saveData();
-                else localStorage.setItem('f_wealth_profile', JSON.stringify(this.wealthProfile));
-
-                // 2. Firebase Auth & Realtime Sync
+                this.normalizeAccounts();
+                if (this.applyHistoricalCorrections()) this.saveData();
                 auth.onAuthStateChanged(user => {
-                    if (user) {
-                        this.currentUser = user;
-                        this.downloadFromFirebase(true);
-                        
-                        if (this.unsubscribeSnapshot) this.unsubscribeSnapshot();
-                        this.unsubscribeSnapshot = db.collection('users').doc(user.uid).onSnapshot(doc => {
-                            if (doc.exists && doc.data().assets) {
-                                // Background sync logic here
-                                // Avoid overwriting if we are actively editing, but for now we just sync
-                                const master = doc.data();
-                                if (master.assets && master.assets.updatedAt) {
-                                    // simple update
-                                    const remoteTime = new Date(master.assets.updatedAt).getTime();
-                                    const localTime = new Date(this.lastSyncTime || 0).getTime();
-                                    if (remoteTime > localTime) {
-                                        this.bankAccounts = master.assets.bankAccounts || [];
-                                        this.history = master.assets.history || [];
-                                        this.wealthProfile = this.normalizeWealthProfile(master.assets.wealthProfile || this.wealthProfile);
-                                        this.wealthTasks = master.assets.wealthTasks || this.wealthTasks;
-                                        this.lastSyncTime = master.assets.updatedAt;
-                                        this.normalizeAccounts();
-                                        // Save locally without triggering upload
-                                        localStorage.setItem('f_banks', JSON.stringify(this.bankAccounts));
-                                        localStorage.setItem('f_history', JSON.stringify(this.history));
-                                        localStorage.setItem('f_wealth_profile', JSON.stringify(this.wealthProfile));
-                                        localStorage.setItem('f_wealth_tasks', JSON.stringify(this.wealthTasks));
-                                        if (this.currentView === 'deposits') this.updateChart();
-                                    }
-                                }
+                    clearTimeout(this.autoSyncTimer);
+                    if (this.unsubscribeSnapshot) this.unsubscribeSnapshot();
+                    this.unsubscribeSnapshot = null;
+                    this.currentUser = user;
+                    this.syncStatus = '';
+                    if (!user) return;
+                    this.unsubscribeSnapshot = db.collection('users').doc(user.uid).onSnapshot(
+                        { includeMetadataChanges: true },
+                        doc => {
+                            if (this.currentUser?.uid !== user.uid || doc.metadata.fromCache || doc.metadata.hasPendingWrites) return;
+                            try {
+                                this.receiveCloudSnapshot(user.uid, doc.data()?.assets);
+                            } catch (_) {
+                                this.syncStatus = '雲端資料格式無法讀取，已保留本機資料';
                             }
-                        });
-                    } else {
-                        this.currentUser = null;
-                        if (this.unsubscribeSnapshot) {
-                            this.unsubscribeSnapshot();
-                            this.unsubscribeSnapshot = null;
-                        }
-                    }
+                        },
+                        () => { if (this.currentUser?.uid === user.uid) this.syncStatus = '無法讀取雲端同步狀態'; }
+                    );
                 });
 
                 // 3. Initialize asset data
@@ -978,6 +986,13 @@
                 currentView(val) {
                     localStorage.setItem('f_last_view', val);
                     if (val === 'deposits') { this.$nextTick(() => { this.updateChart(); }); }
+                },
+                isAutoSync(enabled) {
+                    if (!enabled) clearTimeout(this.autoSyncTimer);
+                    else if (this.currentUser && this.syncState.dirty) this.debouncedUpload();
+                },
+                trendMetric() {
+                    if (this.currentView === 'deposits') this.$nextTick(() => this.updateHistoryChart());
                 },
                 trendPeriod() {
                     if (this.currentView === 'deposits') this.$nextTick(() => this.updateHistoryChart());
@@ -1007,18 +1022,36 @@
                 totalBankAssets() { return this.bankAccounts.filter(a => a.type === 'asset').reduce((sum, a) => sum + this.getTwdBalance(a), 0); },
                 totalLiabilities() { return this.bankAccounts.filter(a => a.type === 'liability').reduce((sum, a) => sum + this.getTwdBalance(a), 0); },
                 myNetAssets() { return this.totalBankAssets - this.totalLiabilities; },
-                ownFundsAssetTotal() { return this.bankAccounts.filter(a => a.type === 'asset' && a.ownFunds !== false).reduce((sum, a) => sum + this.getTwdBalance(a), 0); },
-                ownFundsLiabilityTotal() { return this.bankAccounts.filter(a => a.type === 'liability' && a.ownFunds === true).reduce((sum, a) => sum + this.getTwdBalance(a), 0); },
+                ownFundsAssetTotal() { return this.bankAccounts.filter(a => a.type === 'asset' && this.isOwnFundsAccount(a)).reduce((sum, a) => sum + this.getTwdBalance(a), 0); },
+                ownFundsLiabilityTotal() { return this.bankAccounts.filter(a => a.type === 'liability' && this.isOwnFundsAccount(a)).reduce((sum, a) => sum + this.getTwdBalance(a), 0); },
                 ownFundsNetTotal() { return this.ownFundsAssetTotal - this.ownFundsLiabilityTotal; },
-                borrowedInvestmentAssetTotal() { return this.bankAccounts.filter(a => a.type === 'asset' && a.ownFunds === false).reduce((sum, a) => sum + this.getTwdBalance(a), 0); },
-                investmentLoanTotal() { return this.bankAccounts.filter(a => a.type === 'liability' && a.isLoan && a.ownFunds !== true).reduce((sum, a) => sum + this.getTwdBalance(a), 0); },
+                borrowedInvestmentAssetTotal() { return this.bankAccounts.filter(a => a.type === 'asset' && !this.isOwnFundsAccount(a)).reduce((sum, a) => sum + this.getTwdBalance(a), 0); },
+                investmentLoanTotal() { return this.bankAccounts.filter(a => a.type === 'liability' && a.isLoan && !this.isOwnFundsAccount(a)).reduce((sum, a) => sum + this.getTwdBalance(a), 0); },
                 leveragedInvestmentNet() { return this.borrowedInvestmentAssetTotal - this.investmentLoanTotal; },
+                historicalAccountIdsByName() {
+                    const ids = new Map();
+                    const accounts = [...this.bankAccounts, ...this.history.flatMap(item => Array.isArray(item.accounts) ? item.accounts : [])];
+                    for (const account of accounts) {
+                        if (!account?.id || !account.name) continue;
+                        const name = this.historicalAlias(account.name);
+                        if (!ids.has(name)) ids.set(name, new Set());
+                        ids.get(name).add(String(account.id));
+                    }
+                    return ids;
+                },
+                trendTitle() {
+                    return this.trendMetric === 'own' ? '自有淨資產趨勢' : '整體淨資產趨勢';
+                },
                 trendSeries() {
                     const grouped = new Map();
                     [...this.history].sort((a, b) => String(a.date).localeCompare(String(b.date))).forEach(item => {
                         const rawDate = String(item.date || '').replace(' (最新)', '');
                         const key = this.trendPeriod === 'year' ? rawDate.slice(0, 4) : this.trendPeriod === 'month' ? rawDate.slice(0, 7) : rawDate;
-                        if (key) grouped.set(key, { key, value: Number(item.value || 0), rawDate });
+                        const value = this.trendMetric === 'own' ? this.getHistoricalOwnFundsNet(item) : item.value;
+                        const hasValue = value != null && value !== '' && Number.isFinite(Number(value));
+                        if (key && (this.trendMetric !== 'own' || hasValue || !grouped.has(key))) {
+                            grouped.set(key, { key, value: hasValue ? Number(value) : null, rawDate });
+                        }
                     });
                     return Array.from(grouped.values()).map(item => ({
                         value: item.value,
@@ -1124,8 +1157,228 @@
                     this.toolsCloseTimer = setTimeout(() => { this.toolsOpen = false; }, 180);
                 },
                 localToday() { const d = new Date(); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-'); },
+                getHistoricalNumber(value) {
+                    if (typeof value !== 'number' && (typeof value !== 'string' || !value.trim())) return null;
+                    const number = Number(value);
+                    return Number.isFinite(number) ? number : null;
+                },
+                mergeOwnFundsBackfill(rows, date1904 = false) {
+                    const rowsByDate = new Map();
+                    for (const [index, row] of rows.entries()) {
+                        const date = this.requireExcelDate(row['日期'], `歷史補登第 ${Number.isInteger(row.__rowNum__) ? row.__rowNum__ + 1 : index + 2} 列`, date1904);
+                        const group = rowsByDate.get(date) || [];
+                        group.push(row);
+                        rowsByDate.set(date, group);
+                    }
+                    const counts = new Map();
+                    for (const item of this.history) counts.set(item.date, (counts.get(item.date) || 0) + 1);
+                    let updated = 0;
+                    for (const item of this.history) {
+                        const rowsForDate = rowsByDate.get(item.date);
+                        if (counts.get(item.date) !== 1 || rowsForDate?.length !== 1 || this.getRecordedOwnFundsNet(item) !== null) continue;
+                        const row = rowsForDate[0];
+                        const assets = this.getHistoricalNumber(row['自有資金資產']);
+                        const liabilities = this.getHistoricalNumber(row['自有資金負債']);
+                        const net = this.getHistoricalNumber(row['自有資金淨值']);
+                        const overall = this.getHistoricalNumber(row['淨資產']);
+                        const localOverall = this.getHistoricalNumber(item.value);
+                        if ([assets, liabilities, net, overall, localOverall].includes(null)) continue;
+                        if (Math.abs(assets - liabilities - net) >= 0.005 || Math.abs(overall - localOverall) >= 0.005) continue;
+                        Object.assign(item, { ownFundsAssets: assets, ownFundsLiabilities: liabilities, ownFundsNet: net });
+                        updated++;
+                    }
+                    return updated;
+                },
+                async importOwnFundsBackfill(event) {
+                    const file = event.target.files?.[0];
+                    event.target.value = '';
+                    if (!file) return;
+                    try {
+                        const workbook = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+                        const history = workbook.Sheets['歷史紀錄'];
+                        if (!history) throw new Error('找不到「歷史紀錄」工作表');
+                        const rows = XLSX.utils.sheet_to_json(history, { defval: '' });
+                        const updated = this.mergeOwnFundsBackfill(rows, this.usesExcel1904Dates(workbook));
+                        if (updated) {
+                            this.saveData();
+                            this.trendMetric = 'own';
+                            this.$nextTick(() => this.updateHistoryChart());
+                        }
+                        this.ownFundsBackfillStatus = updated ? `已補登 ${updated} 筆自有淨資產` : '沒有可補登的紀錄。日期、整體淨額須相符，且自有淨值尚未補登。';
+                    } catch (error) {
+                        this.ownFundsBackfillStatus = `補登失敗：${error.message}`;
+                    }
+                },
+                getRecordedOwnFundsNet(item) {
+                    const recorded = this.getHistoricalNumber(item.ownFundsNet);
+                    if (recorded !== null) return recorded;
+                    const assets = this.getHistoricalNumber(item.ownFundsAssets);
+                    const liabilities = this.getHistoricalNumber(item.ownFundsLiabilities);
+                    return assets !== null && liabilities !== null ? assets - liabilities : null;
+                },
+                getHistoricalAccountRows(item) {
+                    if (Array.isArray(item.accounts) && item.accounts.length) return item.accounts;
+                    const details = Object.entries(item.details || {});
+                    const snapshot = this.findMatchingHistorySnapshot(item, details);
+                    if (snapshot) {
+                        // 相同金額可核對幣別與換算值，自有分類仍由這筆舊紀錄的設定決定。
+                        return snapshot.accounts.map(account => ({ ...account, ownFunds: undefined }));
+                    }
+                    return details.map(([name, balance]) => ({ name, balance, legacy: true }));
+                },
+                findMatchingHistorySnapshot(item, details) {
+                    const date = Date.parse(item.date);
+                    const overall = this.getHistoricalNumber(item.value);
+                    if (!details.length || !Number.isFinite(date) || overall === null) return null;
+                    const rowsByName = new Map(details);
+                    for (const other of this.history) {
+                        if (other === item || Math.abs(Date.parse(other.date) - date) !== 86400000) continue;
+                        const otherOverall = this.getHistoricalNumber(other.value);
+                        if (otherOverall === null || Math.abs(otherOverall - overall) >= 0.005 ||
+                            !Array.isArray(other.accounts) || other.accounts.length !== details.length) continue;
+                        const names = new Set(other.accounts.map(account => account.name));
+                        if (names.size !== details.length) continue;
+                        const matches = other.accounts.every(account => {
+                            const balance = this.getHistoricalNumber(rowsByName.get(account.name));
+                            return balance !== null && balance === this.getHistoricalNumber(account.balance) &&
+                                this.getHistoricalNumber(account.twdBalance) !== null;
+                        });
+                        if (!matches) continue;
+                        const total = other.accounts.reduce((sum, account) =>
+                            sum + (account.type === 'liability' ? -1 : 1) * Number(account.twdBalance), 0);
+                        if (Math.abs(total - overall) < 0.005) return other;
+                    }
+                    return null;
+                },
+                isOwnFundsAccount(account) {
+                    return account.type === 'asset' ? account.ownFunds !== false : account.ownFunds === true;
+                },
+                isHistoricalFamilyLiability(name) {
+                    return ['媽媽', 'mom money'].includes(String(name || '').trim().toLowerCase());
+                },
+                applyHistoricalCorrections() {
+                    let datesNormalized = false;
+                    for (const item of this.history) {
+                        const date = this.readExcelDate(item.date);
+                        if (date && date !== item.date) {
+                            item.date = date;
+                            datesNormalized = true;
+                        }
+                    }
+                    const confirmedTotals = this.applyConfirmedHistoricalTotals();
+                    const familyDebt = this.reconcileLegacyFamilyDebtChoices();
+                    return datesNormalized || confirmedTotals || familyDebt;
+                },
+                applyConfirmedHistoricalTotals() {
+                    const confirmed = new Map([
+                        ['2025-10-21', [238117]], ['2025-10-27', [233117]],
+                        ['2025-11-13', [235852]], ['2025-12-16', [226329]],
+                        ['2026-01-05', [288161]], ['2026-02-02', [333720, 404446]],
+                        ['2026-02-25', [368951]], ['2026-03-11', [342802]],
+                        ['2026-03-17', [288886]], ['2026-04-24', [396826]]
+                    ]);
+                    let changed = false;
+                    for (const item of this.history) {
+                        const total = this.getHistoricalNumber(item.value);
+                        if (item.confirmedFullOwnFundsApplied || !confirmed.get(item.date)?.includes(total) ||
+                            this.getHistoricalAccountRows(item).length) continue;
+                        if (this.getRecordedOwnFundsNet(item) === null) item.ownFundsNet = total;
+                        item.confirmedFullOwnFundsApplied = true;
+                        changed = true;
+                    }
+                    return changed;
+                },
+                reconcileLegacyFamilyDebtChoices() {
+                    const choices = this.historicalReviewChoices;
+                    const migrationKey = 'migration:verified-family-debt-v1';
+                    if (choices[migrationKey]) return false;
+                    const verified = this.history.filter(item => {
+                        const rows = Object.entries(item.details || {});
+                        if (!rows.some(([name]) => this.isHistoricalFamilyLiability(name))) return false;
+                        const total = rows.reduce((sum, [name, value]) => {
+                            const amount = this.getHistoricalNumber(value);
+                            const debt = this.isHistoricalFamilyLiability(name) || name.includes('卡費');
+                            return sum + (amount === null ? NaN : (debt ? -amount : amount));
+                        }, 0);
+                        const recorded = this.getHistoricalNumber(item.value);
+                        return recorded !== null && Math.abs(total - recorded) < 0.005;
+                    });
+                    if (!verified.length) return false;
+                    for (const item of verified) {
+                        for (const name of Object.keys(item.details)) {
+                            if (!this.isHistoricalFamilyLiability(name)) continue;
+                            const key = this.historicalAccountKey({ name });
+                            if (choices[key] === 'exclude' || (choices[key] == null && choices[name] === 'exclude')) {
+                                choices[key] = 'liability-twd';
+                            }
+                        }
+                    }
+                    choices[migrationKey] = true;
+                    return true;
+                },
+                historicalAlias(name) {
+                    const normalized = String(name || '').trim().normalize('NFKC').toLowerCase();
+                    return this.isHistoricalFamilyLiability(normalized) ? '媽媽' : normalized;
+                },
+                historicalAccountKey(account) {
+                    const alias = this.historicalAlias(account.name);
+                    const ids = this.historicalAccountIdsByName.get(alias);
+                    const id = account.id || (ids?.size === 1 ? [...ids][0] : null);
+                    return id ? `id:${id}` : `name:${alias}`;
+                },
+                getHistoricalReviewChoice(account) {
+                    const { name } = account;
+                    const key = account.key || this.historicalAccountKey(account);
+                    const uniqueName = (this.historicalAccountIdsByName.get(this.historicalAlias(name))?.size || 0) < 2;
+                    const savedChoice = this.historicalReviewChoices[key] ?? (uniqueName ? this.historicalReviewChoices[name] : undefined);
+                    const defaultChoice = this.isHistoricalFamilyLiability(name) ? 'liability-twd'
+                        : ['凱基一生傳富', '凱基保單借款15%', '將來貸款', '將來月還款', '20萬的股票'].includes(String(name || '').trim()) ? 'exclude' : '';
+                    const choice = savedChoice ?? defaultChoice;
+                    // 舊明細的「美金」已折算成新台幣，與原幣快照分開處理。
+                    if (!account.legacy && ['asset', 'liability'].includes(account.type) && /^(asset|liability)-(twd|usd)$/.test(choice)) {
+                        return `${account.type}-twd`;
+                    }
+                    return name === '美金' ? choice.replace(/-usd$/, '-twd') : choice;
+                },
+                getHistoricalOwnFundsNet(item) {
+                    const recorded = this.getRecordedOwnFundsNet(item);
+                    if (recorded !== null) return recorded;
+                    const accounts = this.getHistoricalAccountRows(item);
+                    if (!accounts.length) return null;
+                    let net = 0;
+                    for (const account of accounts) {
+                        const balance = this.getHistoricalNumber(account.balance);
+                        let amount = this.getHistoricalNumber(account.twdBalance);
+                        let type = account.type;
+                        if (account.ownFunds === false) continue;
+                        if (account.ownFunds !== true) {
+                            const choice = this.getHistoricalReviewChoice(account);
+                            if (choice === 'exclude') continue;
+                            if (!['asset-twd', 'liability-twd', 'asset-usd', 'liability-usd'].includes(choice)) {
+                                if ((amount ?? balance) === 0) continue;
+                                return null;
+                            }
+                            const [selectedType, currency] = choice.split('-');
+                            if (account.legacy || !['asset', 'liability'].includes(type)) type = selectedType;
+                            if (account.legacy && currency === 'usd') {
+                                const rate = this.getHistoricalNumber(this.historicalReviewRate);
+                                if (!(rate > 0) || balance === null) return null;
+                                amount = balance * rate;
+                            }
+                        }
+                        if (amount === null) {
+                            if (balance === null) return null;
+                            if (account.legacy || account.currency === 'TWD') amount = balance;
+                            else if (account.currency === 'USD' && Number(item.usdRate) > 0) amount = balance * Number(item.usdRate);
+                            else return null;
+                        }
+                        if (type !== 'asset' && type !== 'liability') return null;
+                        net += type === 'asset' ? amount : -amount;
+                    }
+                    return net;
+                },
                 accountSnapshot() {
-                    return this.bankAccounts.map(account => ({ id: account.id || (account.id = crypto.randomUUID()), name: account.name, type: account.type, category: this.accountCategoryMeta(account).key, currency: account.currency || 'TWD', balance: account.isLoan ? this.getTwdBalance(account) : Number(account.balance || 0), twdBalance: this.getTwdBalance(account), ownFunds: account.type === 'asset' ? account.ownFunds !== false : account.ownFunds === true }));
+                    return this.bankAccounts.map(account => ({ id: account.id || (account.id = crypto.randomUUID()), name: account.name, type: account.type, category: this.accountCategoryMeta(account).key, currency: account.currency || 'TWD', balance: account.isLoan ? this.getTwdBalance(account) : Number(account.balance || 0), twdBalance: this.getTwdBalance(account), ownFunds: this.isOwnFundsAccount(account) }));
                 },
                 accountEditKey(account) {
                     return String(account.id || this.accountRenderKey(account));
@@ -1297,9 +1550,12 @@
                 },
                 saveData() {
                     this.normalizeAccounts();
-                    this.bankAccounts.forEach(account => {
-                        if (account.isLoan) account.balance = this.getLoanCalculation(account).remainingPrincipal;
-                    });
+                    this.syncEditVersion++;
+                    this.setSyncState({ ...this.syncState, dirty: true });
+                    this.persistAssetData();
+                    if (this.isAutoSync && this.currentUser) this.debouncedUpload();
+                },
+                persistAssetData() {
                     localStorage.setItem('f_data', JSON.stringify(this.stocks));
                     localStorage.setItem('f_cash', this.cash);
                     localStorage.setItem('f_deps', JSON.stringify(this.depositLogs));
@@ -1310,10 +1566,8 @@
                     localStorage.setItem('f_wealth_profile', JSON.stringify(this.wealthProfile));
                     localStorage.setItem('f_wealth_tasks', JSON.stringify(this.wealthTasks));
 
-                    // Trigger Auto Sync
-                    if (this.isAutoSync && this.currentUser) {
-                        this.debouncedUpload();
-                    }
+                    localStorage.setItem('f_history_own_choices', JSON.stringify(this.historicalReviewChoices));
+                    localStorage.setItem('f_history_own_rate', this.historicalReviewRate);
                 },
                 closeDividendModal() {
                     this.dividendModalOpen = false;
@@ -1339,76 +1593,128 @@
                     alert('已登出');
                 },
 
+                setSyncState(state) {
+                    this.syncState = state;
+                    localStorage.setItem('f_assets_sync_state', JSON.stringify(state));
+                },
+                cloudRevision(assets) {
+                    return assets ? assets.revision || assets.updatedAt || 'legacy' : null;
+                },
+                receiveCloudSnapshot(uid, assets) {
+                    if (this.isSyncing || !this.isAutoSync) return;
+                    const { uid: localUid, revision, dirty } = this.syncState;
+                    const remoteRevision = this.cloudRevision(assets);
+                    if (localUid === uid && revision === remoteRevision) {
+                        if (dirty) this.debouncedUpload();
+                        return;
+                    }
+                    if (dirty || (localUid && localUid !== uid)) {
+                        if (!assets && !localUid) {
+                            this.setSyncState({ uid, revision: null, dirty });
+                            if (dirty) this.debouncedUpload();
+                        } else {
+                            this.syncStatus = '本機與雲端資料有差異，請從管理資料選擇同步方向';
+                        }
+                        return;
+                    }
+                    if (assets) this.applyCloudAssets(uid, assets);
+                    else if (!localUid) this.setSyncState({ uid, revision: null, dirty: false });
+                    else this.syncStatus = '雲端備份已變更，已保留本機資料';
+                },
+                applyCloudAssets(uid, assets) {
+                    if (!Array.isArray(assets.bankAccounts) || !Array.isArray(assets.history)) throw new Error('雲端帳務格式不完整');
+                    this.bankAccounts = assets.bankAccounts;
+                    this.history = assets.history;
+                    if (Array.isArray(assets.stocks)) this.stocks = assets.stocks;
+                    if (Array.isArray(assets.depositLogs)) this.depositLogs = assets.depositLogs;
+                    if (Number.isFinite(assets.cash)) this.cash = assets.cash;
+                    if (assets.reconcile && typeof assets.reconcile === 'object') this.reconcileForm = assets.reconcile;
+                    if (Number(assets.usdRate) > 0) this.usdRate = Number(assets.usdRate);
+                    this.wealthProfile = this.normalizeWealthProfile(assets.wealthProfile || this.wealthProfile);
+                    if (Array.isArray(assets.wealthTasks)) this.wealthTasks = assets.wealthTasks;
+                    if (assets.historicalReviewChoices && typeof assets.historicalReviewChoices === 'object' && !Array.isArray(assets.historicalReviewChoices)) {
+                        this.historicalReviewChoices = assets.historicalReviewChoices;
+                    }
+                    if (assets.historicalReviewRate !== undefined) this.historicalReviewRate = Number(assets.historicalReviewRate) || '';
+                    this.normalizeAccounts();
+                    const corrected = this.applyHistoricalCorrections();
+                    this.persistAssetData();
+                    this.setSyncState({ uid, revision: this.cloudRevision(assets), dirty: corrected });
+                    if (corrected && this.isAutoSync) this.debouncedUpload();
+                    this.syncStatus = '已同步雲端資料';
+                    if (this.currentView === 'deposits') this.updateChart();
+                },
                 async uploadToFirebase(silent = false) {
-                    if (!this.currentUser) return silent ? null : alert('請先登入 Google 帳號');
-
+                    const uid = this.currentUser?.uid;
+                    if (!uid) return silent ? null : alert('請先登入 Google 帳號');
+                    if (this.isSyncing || (silent && (!this.isAutoSync || !this.syncState.dirty))) return;
+                    const ref = db.collection('users').doc(uid);
+                    const editVersion = this.syncEditVersion;
+                    const revision = globalThis.crypto.randomUUID();
                     this.isSyncing = true;
-                    this.syncStatus = silent ? 'Auto Sync...' : '上傳中...';
-                    this.lastSyncTime = new Date().toISOString();
-
-                    const content = {
-                        stocks: this.stocks,
-                        depositLogs: this.depositLogs,
-                        bankAccounts: this.bankAccounts,
-                        history: this.history,
-                        cash: this.cash,
-                        reconcile: this.reconcileForm,
-                        wealthProfile: this.wealthProfile,
-                        wealthTasks: this.wealthTasks,
-                        updatedAt: this.lastSyncTime
-                    };
-
+                    this.syncStatus = '上傳中…';
                     try {
-                        await db.collection('users').doc(this.currentUser.uid).set({
-                            assets: content
-                        }, { merge: true });
-
-                        this.syncStatus = '同步成功';
-                        if (!silent) alert('資料已成功上傳至雲端');
-                    } catch (e) {
-                        console.error(e);
-                        this.syncStatus = '同步失敗';
-                        if (!silent) alert('上傳失敗');
+                        let expected = this.syncState.uid === uid ? this.syncState.revision : null;
+                        if (!silent) {
+                            const remote = await ref.get({ source: 'server' });
+                            const actual = this.cloudRevision(remote.data()?.assets);
+                            if (actual !== expected || (this.syncState.uid && this.syncState.uid !== uid)) {
+                                if (!confirm('雲端備份與本機版本不同。確定以目前本機資料覆蓋雲端備份？')) {
+                                    this.syncStatus = '已取消上傳';
+                                    return;
+                                }
+                                expected = actual;
+                            }
+                        }
+                        if (this.currentUser?.uid !== uid) return;
+                        const content = JSON.parse(JSON.stringify({
+                            stocks: this.stocks, depositLogs: this.depositLogs, bankAccounts: this.bankAccounts,
+                            history: this.history, cash: this.cash, reconcile: this.reconcileForm, usdRate: this.usdRate,
+                            wealthProfile: this.wealthProfile, wealthTasks: this.wealthTasks,
+                            historicalReviewChoices: this.historicalReviewChoices, historicalReviewRate: this.historicalReviewRate,
+                            revision, updatedAt: new Date().toISOString()
+                        }));
+                        await db.runTransaction(async transaction => {
+                            const previous = await transaction.get(ref);
+                            if (this.currentUser?.uid !== uid || (silent && this.syncState.uid !== uid) ||
+                                this.cloudRevision(previous.data()?.assets) !== expected) throw new Error('sync-conflict');
+                            transaction.set(ref, { assets: content }, { mergeFields: ['assets'] });
+                        });
+                        if (this.currentUser?.uid !== uid) return;
+                        const dirty = editVersion !== this.syncEditVersion;
+                        this.setSyncState({ uid, revision, dirty });
+                        this.syncStatus = dirty ? '已上傳，另有本機修改待同步' : '同步成功';
+                        if (dirty && this.isAutoSync) this.debouncedUpload();
+                    } catch (error) {
+                        if (this.currentUser?.uid === uid) this.syncStatus = error.message === 'sync-conflict'
+                            ? '雲端已變更，已保留本機修改。請選擇同步方向。' : '上傳失敗，已保留本機資料';
                     } finally {
                         this.isSyncing = false;
-                        setTimeout(() => this.syncStatus = '', 3000);
                     }
                 },
-
-                async downloadFromFirebase(silent = false) {
-                    if (!this.currentUser) return;
+                async downloadFromFirebase() {
+                    const uid = this.currentUser?.uid;
+                    if (!uid) return alert('請先登入 Google 帳號');
+                    if (this.isSyncing) return;
                     this.isSyncing = true;
-                    this.syncStatus = '下載中...';
-
+                    this.syncStatus = '下載中…';
                     try {
-                        const doc = await db.collection('users').doc(this.currentUser.uid).get();
-                        
-                        if (doc.exists) {
-                            const master = doc.data();
-                            if (master.assets) {
-                                const proceed = silent ? true : confirm(`發現雲端備份 (${master.assets.updatedAt || '未知時間'})\n是否要覆蓋本地資料？`);
-                                if (proceed) {
-                                    this.bankAccounts = master.assets.bankAccounts || [];
-                                    this.history = master.assets.history || [];
-                                    this.wealthProfile = this.normalizeWealthProfile(master.assets.wealthProfile || this.wealthProfile);
-                                    this.wealthTasks = master.assets.wealthTasks || this.wealthTasks;
-                                    this.lastSyncTime = master.assets.updatedAt;
-                                    this.saveData();
-                                    this.syncStatus = '還原成功';
-                                    if (!silent) alert('雲端資料已成功下載並還原');
-                                }
-                            }
-                        } else {
+                        const doc = await db.collection('users').doc(uid).get({ source: 'server' });
+                        if (this.currentUser?.uid !== uid) return;
+                        const assets = doc.data()?.assets;
+                        if (!assets) {
                             this.syncStatus = '雲端無資料';
-                            if (!silent) alert('雲端目前沒有備份資料');
+                            return;
                         }
-                    } catch (e) {
-                        console.error(e);
-                        this.syncStatus = '下載失敗';
-                        if (!silent) alert('下載失敗');
+                        if (!confirm('確定使用雲端備份取代目前本機帳務？')) {
+                            this.syncStatus = '已取消下載';
+                            return;
+                        }
+                        this.applyCloudAssets(uid, assets);
+                    } catch (_) {
+                        if (this.currentUser?.uid === uid) this.syncStatus = '下載失敗，已保留本機資料';
                     } finally {
                         this.isSyncing = false;
-                        setTimeout(() => this.syncStatus = '', 3000);
                     }
                 },
 
@@ -1509,12 +1815,6 @@
                     this.saveData();
                 },
                 removeStock(idx) { if (confirm('移除？')) { this.stocks.splice(idx, 1); this.saveData(); } },
-                updateChart() {
-                    this.$nextTick(() => {
-                        // Reactive account summaries need no separate chart.
-                        this.updateHistoryChart();
-                    });
-                },
                 dragStart(i, e) { this.dragIndex = i; },
                 dragDrop(i) {
                     const item = this.stocks.splice(this.dragIndex, 1)[0];
@@ -1660,105 +1960,103 @@
                     if (!file) return;
                     const reader = new FileReader();
                     reader.onload = (ev) => {
-                        const data = new Uint8Array(ev.target.result);
-                        const workbook = XLSX.read(data, { type: 'array' });
-                        const structuredSheetName = workbook.SheetNames.find(name => name === '帳戶資料');
-                        if (structuredSheetName) {
-                            const structuredRows = XLSX.utils.sheet_to_json(workbook.Sheets[structuredSheetName], { header: 1, defval: '' });
-                            if (structuredRows[0] && structuredRows[0].includes('帳戶類型') && structuredRows[0].includes('金額')) {
+                        try {
+                            const data = new Uint8Array(ev.target.result);
+                            const workbook = XLSX.read(data, { type: 'array' });
+                            if (workbook.Sheets['帳戶資料']) {
                                 this.importStructuredExcel(workbook, e);
                                 return;
                             }
-                        }
-                        const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-                        const json = XLSX.utils.sheet_to_json(firstSheet, { header: 1 });
+                            const date1904 = this.usesExcel1904Dates(workbook);
+                            const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+                            const json = XLSX.utils.sheet_to_json(firstSheet, { header: 1 });
 
-                        if (json.length < 2) return alert('Excel 格式錯誤');
+                            if (json.length < 2) return alert('Excel 格式錯誤');
 
-                        // 1. 解析日期與最後一個有效資料欄
-                        const rawDates = json[0].slice(2);
-                        const dateColumns = rawDates
-                            .map((date, index) => ({ date, column: index + 2 }))
-                            .filter(item => item.date !== undefined && item.date !== null && String(item.date).trim() !== '');
-                        if (!dateColumns.length) return alert('找不到日期欄，請確認 Excel 格式');
-                        const latestColIdx = dateColumns[dateColumns.length - 1].column;
-                        const hasNumber = value => value !== undefined && value !== null && String(value).trim() !== '' && Number.isFinite(Number(value));
+                            // 1. 解析日期與最後一個有效資料欄
+                            const rawDates = json[0].slice(2);
+                            const dateColumns = rawDates
+                                .map((value, index) => ({ value, column: index + 2 }))
+                                .filter(({ value }) => value != null && String(value).trim() !== '')
+                                .map(({ value, column }) => ({
+                                    column,
+                                    date: this.requireExcelDate(value, `舊版備份第 1 列、第 ${column + 1} 欄`, date1904)
+                                }));
+                            if (!dateColumns.length) return alert('找不到日期欄，請確認 Excel 格式');
+                            const latestColIdx = dateColumns[dateColumns.length - 1].column;
+                            const hasNumber = value => value !== undefined && value !== null && String(value).trim() !== '' && Number.isFinite(Number(value));
 
-                        // 2. 先完整解析，再一次取代舊帳戶：不會殘留任何舊資料
-                        const excludeRows = ['總資產', '剩餘', '動用', '黃金', '投資', '保險', '遠雄', '全球', '新光'];
-                        const importedAccounts = [];
-                        let currentType = 'asset';
-                        json.forEach(row => {
-                            const name = row[0] ? row[0].toString().trim() : '';
-                            if (name === '總資產') { currentType = 'liability'; return; }
-                            if (!name || excludeRows.includes(name)) return;
+                            // 2. 先完整解析，再一次取代舊帳戶：不會殘留任何舊資料
+                            const excludeRows = ['總資產', '剩餘', '動用', '黃金', '投資', '保險', '遠雄', '全球', '新光'];
+                            const importedAccounts = [];
+                            let currentType = 'asset';
+                            json.forEach(row => {
+                                const name = row[0] ? row[0].toString().trim() : '';
+                                if (name === '總資產') { currentType = 'liability'; return; }
+                                if (!name || excludeRows.includes(name)) return;
 
-                            const latestValue = row[latestColIdx];
-                            if (!hasNumber(latestValue) || Number(latestValue) === 0) return;
+                                const latestValue = row[latestColIdx];
+                                if (!hasNumber(latestValue) || Number(latestValue) === 0) return;
 
-                            const currency = row[1] && row[1].toString().trim() !== '' ? row[1].toString().trim() : 'TWD';
-                            const type = (name.includes('卡費') || name.includes('負債') || name.includes('貸')) ? 'liability' : currentType;
-                            importedAccounts.push({ name, balance: Number(latestValue), type, currency, ownFunds: type === 'asset' });
-                        });
-                        if (!importedAccounts.length) return alert('找不到可匯入的帳戶數值，舊資料沒有被變更');
+                                const currency = row[1] && row[1].toString().trim() !== '' ? row[1].toString().trim() : 'TWD';
+                                const type = (name.includes('卡費') || name.includes('負債') || name.includes('貸')) ? 'liability' : currentType;
+                                importedAccounts.push({ name, balance: Number(latestValue), type, currency, ownFunds: type === 'asset' });
+                            });
+                            if (!importedAccounts.length) return alert('找不到可匯入的帳戶數值，舊資料沒有被變更');
 
-                        // 3. 匯入淨資產歷史；沒有「剩餘」列時也會清空舊歷史，避免混用資料來源
-                        const netRow = json.find(row => row[0] && row[0].toString().includes('剩餘'));
-                        let importedHistory = [];
-                        if (netRow) {
+                            const netRow = json.find(row => String(row[0] || '').trim() === '剩餘');
+                            if (!netRow) throw new Error('舊版備份缺少「剩餘」列。若只要還原帳戶，請使用「只還原目前帳戶」。');
+                            const importedHistory = [];
                             dateColumns.forEach(({ date, column }) => {
                                 const netValue = netRow[column];
-                                if (hasNumber(netValue)) {
-                                    let dStr = date;
-                                    if (typeof date === 'string') {
-                                        dStr = date.replace(' (最新)', '');
-                                    } else if (typeof date === 'number') {
-                                        const d = new Date((date - 25569) * 86400 * 1000);
-                                        dStr = d.toISOString().split('T')[0];
+                                if (netValue == null || String(netValue).trim() === '') return;
+                                if (!hasNumber(netValue)) throw new Error(`舊版備份「剩餘」列第 ${column + 1} 欄淨資產無效`);
+                                const details = {};
+                                json.forEach(row => {
+                                    const name = String(row[0] || '').trim();
+                                    if (name && !excludeRows.includes(name) && hasNumber(row[column]) && Number(row[column]) !== 0) {
+                                        details[name] = Number(row[column]);
                                     }
-
-                                    // 嘗試從該日期列抓取所有帳戶細節
-                                    const details = {};
-                                    json.forEach(r => {
-                                        const rName = r[0] ? r[0].toString().trim() : '';
-                                        if (rName && !excludeRows.includes(rName) && rName !== '總資產' && hasNumber(r[column]) && Number(r[column]) !== 0) {
-                                            details[rName] = Number(r[column]);
-                                        }
-                                    });
-
-                                    importedHistory.push({
-                                        date: dStr,
-                                        value: Number(netValue),
-                                        details: details
-                                    });
-                                }
+                                });
+                                importedHistory.push({ date, value: Number(netValue), details });
                             });
+                            if (!this.confirmAndBackupFullImport(importedAccounts, importedHistory)) return;
+                            this.bankAccounts = importedAccounts;
+                            this.history = importedHistory;
+                            this.saveData();
+                            this.currentView = 'deposits';
+                            this.$nextTick(() => this.updateChart());
+                            e.target.value = '';
+                            alert(`完成完整匯入：${importedAccounts.length} 個帳戶、${importedHistory.length} 筆歷史紀錄。舊資料已移除。`);
+                        } catch (error) {
+                            alert(`匯入失敗：${error.message}`);
+                        } finally {
+                            e.target.value = '';
                         }
-
-                        if (!confirm(`即將完整取代目前 ${this.bankAccounts.length} 個帳戶與 ${this.history.length} 筆歷史紀錄。\n\n將匯入 ${importedAccounts.length} 個帳戶與 ${importedHistory.length} 筆歷史紀錄。\n\n系統會先自動匯出目前資料備份，再進行取代。是否繼續？`)) return;
-                        try { this.exportExcel(); } catch (backupError) { console.warn('Auto backup before import failed', backupError); }
-                        this.bankAccounts = importedAccounts;
-                        this.history = importedHistory;
-                        this.saveData();
-                        this.currentView = 'deposits';
-                        this.$nextTick(() => this.updateChart());
+                    };
+                    reader.onerror = () => {
                         e.target.value = '';
-                        alert(`完成完整匯入：${importedAccounts.length} 個帳戶、${importedHistory.length} 筆歷史紀錄。舊資料已移除。`);
+                        alert('無法讀取 Excel 檔案');
                     };
                     reader.readAsArrayBuffer(file);
                 },
 
-                importStructuredExcel(workbook, event) {
+                readStructuredAccounts(workbook) {
                     const accountRows = XLSX.utils.sheet_to_json(workbook.Sheets['帳戶資料'], { header: 1, defval: '' });
-                    const headers = accountRows[0];
+                    const headers = accountRows[0] || [];
+                    if (!['帳戶名稱', '帳戶類型', '金額'].every(name => headers.includes(name))) {
+                        throw new Error('「帳戶資料」缺少必要欄位');
+                    }
+                    const date1904 = this.usesExcel1904Dates(workbook);
                     const column = name => headers.indexOf(name);
                     const cell = (row, name) => row[column(name)];
                     const asNumber = value => Number.isFinite(Number(value)) ? Number(value) : 0;
                     const asBoolean = value => value === true || value === 1 || ['是', 'true', 'TRUE', '1'].includes(String(value).trim());
-                    const importedAccounts = accountRows.slice(1).map(row => {
+                    return accountRows.slice(1).map((row, index) => {
                         const name = String(cell(row, '帳戶名稱') || '').trim();
-                        const balance = asNumber(cell(row, '金額'));
-                        if (!name || balance === 0) return null;
+                        if (!name) return null;
+                        const balance = this.getHistoricalNumber(cell(row, '金額'));
+                        if (balance === null) throw new Error(`帳戶「${name}」的金額無效`);
                         const typeValue = String(cell(row, '帳戶類型') || '資產').trim();
                         const isLoan = asBoolean(cell(row, '貸款')) || asBoolean(cell(row, '信貸'));
                         const account = {
@@ -1778,40 +2076,93 @@
                             account.annualRate = asNumber(cell(row, '年利率(%)'));
                             account.termMonths = asNumber(cell(row, '總期數'));
                             account.paidMonths = asNumber(cell(row, '已繳期數'));
-                            account.startDate = this.readExcelDate(cell(row, '撥款日')) || '2026-05-28';
-                            account.interestPaidThrough = this.readExcelDate(cell(row, '上次付息日')) || this.readExcelDate(cell(row, '利息已繳至')) || account.startDate;
-                            account.nextInterestDate = this.readExcelDate(cell(row, '預計下次付息日')) || this.readExcelDate(cell(row, '下次付息日'));
+                            const readDate = (...names) => {
+                                for (const name of names) {
+                                    const value = cell(row, name);
+                                    if (value != null && String(value).trim() !== '') {
+                                        return this.requireExcelDate(value, `帳戶資料第 ${index + 2} 列「${name}」`, date1904);
+                                    }
+                                }
+                                return '';
+                            };
+                            account.startDate = readDate('撥款日') || '2026-05-28';
+                            account.interestPaidThrough = readDate('上次付息日', '利息已繳至') || account.startDate;
+                            account.nextInterestDate = readDate('預計下次付息日', '下次付息日');
                             account.includeInCashflow = asBoolean(cell(row, '月付納入現金流'));
                         }
                         return account;
                     }).filter(Boolean);
-                    if (!importedAccounts.length) return alert('找不到可匯入的非零帳戶，舊資料沒有被變更');
-
-                    let importedHistory = [];
-                    if (workbook.Sheets['歷史紀錄']) {
-                        const historyRows = XLSX.utils.sheet_to_json(workbook.Sheets['歷史紀錄'], { defval: '' });
-                        importedHistory = historyRows.map(row => {
-                            const date = this.readExcelDate(row['日期']);
-                            const value = Number(row['淨資產']);
-                            if (!date || !Number.isFinite(value)) return null;
-                            let details = {};
-                            try { details = row['帳戶明細(JSON)'] ? JSON.parse(row['帳戶明細(JSON)']) : {}; } catch (err) { details = {}; }
-                            let accounts = null;
-                            try { accounts = JSON.parse(row['帳戶快照(JSON)'] || 'null'); } catch (_) { }
-                            return { date, value, ownFundsAssets: Number(row['自有資金資產']) || undefined, ownFundsLiabilities: Number(row['自有資金負債']) || undefined, ownFundsNet: Number(row['自有資金淨值']) || undefined, borrowedInvestmentAssets: Number(row['借款投資資產']) || undefined, leveragedInvestmentNet: Number(row['借款投資淨值']) || undefined, details, accounts, usdRate: Number(row['當日匯率']) || undefined, detailsUnit: row['明細單位'] || 'legacy-unknown' };
-                        }).filter(Boolean);
+                },
+                async restoreCurrentAccounts(event) {
+                    const file = event.target.files?.[0];
+                    event.target.value = '';
+                    if (!file) return;
+                    try {
+                        const workbook = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+                        if (!workbook.Sheets['帳戶資料']) throw new Error('缺少帳戶資料工作表');
+                        const accounts = this.readStructuredAccounts(workbook);
+                        if (!accounts.length) throw new Error('找不到帳戶資料');
+                        const settings = workbook.Sheets['財富設定'];
+                        const rows = settings ? XLSX.utils.sheet_to_json(settings, { header: 1, defval: '' }) : [];
+                        const rate = this.getHistoricalNumber(rows.find(row => row[0] === 'usdRate')?.[1]);
+                        if (!confirm(`要從「${file.name}」還原這 ${accounts.length} 個目前帳戶嗎？歷史紀錄與歷史分類會保留。`)) return;
+                        this.exportExcel();
+                        clearTimeout(this.autoSyncTimer);
+                        this.isAutoSync = false;
+                        this.bankAccounts = accounts;
+                        if (rate > 0) this.usdRate = rate;
+                        this.saveData();
+                        this.currentView = 'deposits';
+                        this.updateChart();
+                        alert('已還原目前帳戶，歷史紀錄與歷史分類已保留。');
+                    } catch (error) {
+                        alert(`還原目前帳戶失敗：${error.message}`);
                     }
-                    if (!confirm(`即將完整取代目前 ${this.bankAccounts.length} 個帳戶與 ${this.history.length} 筆歷史紀錄。\n\n將匯入 ${importedAccounts.length} 個帳戶與 ${importedHistory.length} 筆歷史紀錄。\n\n系統會先自動匯出目前資料備份，再進行取代。是否繼續？`)) return;
-                    try { this.exportExcel(); } catch (backupError) { console.warn('Auto backup before import failed', backupError); }
+                },
+                importStructuredExcel(workbook, event) {
+                    const importedAccounts = this.readStructuredAccounts(workbook);
+                    if (!importedAccounts.length) return alert('找不到可匯入的帳戶，舊資料沒有被變更');
+
+                    const historySheet = workbook.Sheets['歷史紀錄'];
+                    if (!historySheet) throw new Error('完整備份缺少「歷史紀錄」工作表。若只要還原帳戶，請使用「只還原目前帳戶」。');
+                    const date1904 = this.usesExcel1904Dates(workbook);
+                    const rows = XLSX.utils.sheet_to_json(historySheet, { defval: '' });
+                    const importedHistory = rows.map((row, index) => {
+                        const label = `歷史紀錄第 ${Number.isInteger(row.__rowNum__) ? row.__rowNum__ + 1 : index + 2} 列`;
+                        const date = this.requireExcelDate(row['日期'], label, date1904);
+                        const value = this.getHistoricalNumber(row['淨資產']);
+                        if (value === null) throw new Error(`${label}的淨資產無效`);
+                        const readJson = (column, fallback, valid) => {
+                            if (row[column] == null || String(row[column]).trim() === '') return fallback;
+                            let parsed;
+                            try { parsed = JSON.parse(row[column]); } catch (_) {
+                                throw new Error(`${label}的「${column}」不是有效 JSON`);
+                            }
+                            if (!valid(parsed)) throw new Error(`${label}的「${column}」格式無效`);
+                            return parsed;
+                        };
+                        const details = readJson('帳戶明細(JSON)', {}, input => input !== null && typeof input === 'object' && !Array.isArray(input));
+                        const accounts = readJson('帳戶快照(JSON)', null, input => input === null || (Array.isArray(input) && input.every(account => account && typeof account === 'object' && !Array.isArray(account))));
+                        return { date, value, ownFundsAssets: row['自有資金資產'], ownFundsLiabilities: row['自有資金負債'], ownFundsNet: this.getHistoricalNumber(row['自有資金淨值']) ?? undefined, borrowedInvestmentAssets: this.getHistoricalNumber(row['借款投資資產']) ?? undefined, leveragedInvestmentNet: this.getHistoricalNumber(row['借款投資淨值']) ?? undefined, details, accounts, usdRate: this.getHistoricalNumber(row['當日匯率']) ?? undefined, detailsUnit: row['明細單位'] || 'legacy-unknown' };
+                    });
+                    if (!this.confirmAndBackupFullImport(importedAccounts, importedHistory)) return;
                     this.bankAccounts = importedAccounts;
                     this.history = importedHistory;
                     if (workbook.Sheets['財富設定']) {
                         const settingsRows = XLSX.utils.sheet_to_json(workbook.Sheets['財富設定'], { header: 1, defval: '' });
                         const settings = Object.fromEntries(settingsRows.slice(1));
                         if (Number(settings.usdRate) > 0) this.usdRate = Number(settings.usdRate);
+                        if (settings.historicalReviewChoices) {
+                            try {
+                                const choices = JSON.parse(settings.historicalReviewChoices);
+                                if (choices && typeof choices === 'object' && !Array.isArray(choices)) this.historicalReviewChoices = choices;
+                            } catch (_) { }
+                        }
+                        if (settings.historicalReviewRate !== undefined) this.historicalReviewRate = Number(settings.historicalReviewRate) || '';
                         try { this.wealthProfile = this.normalizeWealthProfile(JSON.parse(settings.wealthProfile)); } catch (_) { }
                         try { const tasks = JSON.parse(settings.wealthTasks); if (Array.isArray(tasks)) this.wealthTasks = tasks; } catch (_) { }
                     }
+                    this.applyHistoricalCorrections();
                     this.saveData();
                     this.currentView = 'deposits';
                     this.$nextTick(() => this.updateChart());
@@ -1819,11 +2170,41 @@
                     alert(`完成完整匯入：${importedAccounts.length} 個帳戶、${importedHistory.length} 筆歷史紀錄。`);
                 },
 
-                readExcelDate(value) {
-                    if (!value && value !== 0) return '';
-                    if (value instanceof Date && !Number.isNaN(value.getTime())) return value.toISOString().slice(0, 10);
-                    if (typeof value === 'number') return new Date((value - 25569) * 86400000).toISOString().slice(0, 10);
-                    return String(value).replace(' (最新)', '').trim();
+                confirmAndBackupFullImport(accounts, history) {
+                    if (!history.length && this.history.length) {
+                        throw new Error('備份沒有歷史紀錄，已中止完整匯入。若只要還原帳戶，請使用「只還原目前帳戶」。');
+                    }
+                    if (!confirm(`將匯入 ${accounts.length} 個帳戶與 ${history.length} 筆歷史紀錄，取代目前的帳戶和歷史。系統會先匯出備份。確定繼續？`)) return false;
+                    try {
+                        this.exportExcel();
+                    } catch (_) {
+                        throw new Error('匯入前的備份失敗，已中止並保留目前資料');
+                    }
+                    return true;
+                },
+                usesExcel1904Dates(workbook) {
+                    const value = workbook.Workbook?.WBProps?.date1904;
+                    return value === true || value === 1 || value === '1' || value === 'true';
+                },
+                requireExcelDate(value, label, date1904 = false) {
+                    const date = this.readExcelDate(value, date1904);
+                    if (!date) throw new Error(`${label}的日期無效`);
+                    return date;
+                },
+                readExcelDate(value, date1904 = false) {
+                    if (value instanceof Date) {
+                        return Number.isFinite(value.getTime()) ? this.normalizeDateInput(value.toISOString().slice(0, 10)) : '';
+                    }
+                    if (typeof value === 'number') {
+                        const day = Math.floor(value);
+                        if (!Number.isFinite(day) || day < (date1904 ? 0 : 1) || (!date1904 && day === 60)) return '';
+                        const offset = date1904 ? 24107 : day < 60 ? 25568 : 25569;
+                        const date = new Date((day - offset) * 86400000);
+                        if (!Number.isFinite(date.getTime())) return '';
+                        const iso = date.toISOString();
+                        return /^\d{4}-/.test(iso) ? iso.slice(0, 10) : '';
+                    }
+                    return this.normalizeDateInput(String(value ?? '').replace(/\s*\(最新\)\s*$/, ''));
                 },
 
                 exportExcel() {
@@ -1858,7 +2239,7 @@
                         account.currency || 'TWD',
                         account.isLoan ? this.getTwdBalance(account) : Number(account.balance || 0),
                         account.checked ? '是' : '否',
-                        account.type === 'asset' ? (account.ownFunds !== false ? '是' : '否') : (account.ownFunds === true ? '是' : '否'),
+                        this.isOwnFundsAccount(account) ? '是' : '否',
                         account.isLoan ? '是' : '否',
                         account.isLoan ? (account.loanKind === 'policy' ? '保單借款' : '一般分期') : '',
                         account.isLoan ? Number(account.principal || 0) : '',
@@ -1877,11 +2258,12 @@
 
                     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([
                         ['設定', '值'], ['version', 2], ['usdRate', this.usdRate],
-                        ['wealthProfile', JSON.stringify(this.wealthProfile)], ['wealthTasks', JSON.stringify(this.wealthTasks)]
+                        ['wealthProfile', JSON.stringify(this.wealthProfile)], ['wealthTasks', JSON.stringify(this.wealthTasks)],
+                        ['historicalReviewChoices', JSON.stringify(this.historicalReviewChoices)], ['historicalReviewRate', this.historicalReviewRate]
                     ]), '財富設定');
 
                     const historyHeaders = ['日期', '淨資產', '自有資金資產', '自有資金負債', '自有資金淨值', '借款投資資產', '借款投資淨值', '帳戶明細(JSON)', '帳戶快照(JSON)', '當日匯率', '明細單位'];
-                    const historyRows = exportHistory.map(item => [item.date, item.value, item.ownFundsAssets ?? '', item.ownFundsLiabilities ?? '', item.ownFundsNet ?? '', item.borrowedInvestmentAssets ?? '', item.leveragedInvestmentNet ?? '', JSON.stringify(item.details || {}), JSON.stringify(item.accounts || null), item.usdRate || '', item.detailsUnit || 'legacy-unknown']);
+                    const historyRows = exportHistory.map(item => [item.date, item.value, item.ownFundsAssets ?? '', item.ownFundsLiabilities ?? '', this.getHistoricalOwnFundsNet(item) ?? '', item.borrowedInvestmentAssets ?? '', item.leveragedInvestmentNet ?? '', JSON.stringify(item.details || {}), JSON.stringify(item.accounts || null), item.usdRate || '', item.detailsUnit || 'legacy-unknown']);
                     const historySheet = XLSX.utils.aoa_to_sheet([historyHeaders, ...historyRows]);
                     historySheet['!cols'] = [{ wch: 14 }, { wch: 16 }, { wch: 80 }];
                     XLSX.utils.book_append_sheet(wb, historySheet, '歷史紀錄');
@@ -2042,7 +2424,7 @@
                         data: {
                             labels: this.trendSeries.map(item => item.label),
                             datasets: [{
-                                label: '淨資產趨勢',
+                                label: this.trendTitle,
                                 data: this.trendSeries.map(item => item.value),
                                 borderColor: '#6366f1',
                                 backgroundColor: 'rgba(99, 102, 241, 0.1)',
