@@ -415,6 +415,44 @@
         .account-edit-btn.primary { background:#173B36; border-color:#173B36; color:#fff; }
         .loan-collapse-toggle { width:100%; display:flex; justify-content:space-between; align-items:center; border:0; background:#F3EFE6; color:#173B36; padding:12px 18px; font-size:12px; font-weight:900; }
         @media (max-width:700px) { .wealth-metric:has(.cashflow-calculation[open]) { grid-column:1 / -1; }.cashflow-calculation summary { min-height:44px; } }
+        .data-clear-dialog { --line:#ded7c9; --surface:#fffdf9; --ink:#173b36; --muted:#58716a; }
+        .data-clear-trigger { color:#a43250; }
+        .data-clear-trigger:disabled { opacity:.5; }
+        .data-clear-dialog {
+            width:min(440px,calc(100% - 32px)); padding:24px; border:1px solid var(--line);
+            border-radius:20px; background:var(--surface); color:var(--ink);
+        }
+        .data-clear-dialog::backdrop { background:#1c1b3190; }
+        .data-clear-dialog h2 { margin:0; font-size:22px; font-weight:750; }
+        .data-clear-dialog p { margin:8px 0 16px; color:var(--muted); font-size:14px; }
+        .data-clear-dialog label { display:block; margin-bottom:6px; font-size:14px; font-weight:700; }
+        .data-clear-dialog input { width:100%; padding:9px 12px; border:1px solid var(--line); border-radius:9px; }
+        .data-clear-actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px; margin-top:18px; }
+        .data-clear-actions button { min-height:40px; padding:7px 14px; border-radius:10px; background:#eeedf4; font-weight:700; }
+        .data-clear-actions button[type="submit"] { background:#a43250; color:white; }
+        .data-clear-actions button:disabled { opacity:.5; }
+        .dividend-bulk { margin-bottom:18px; padding:12px 14px; border-radius:12px; background:#f3efe6; }
+        .dividend-bulk label { display:block; margin-bottom:6px; color:#173b36; font-size:14px; font-weight:700; }
+        .dividend-bulk > div { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+        .dividend-bulk input { flex:1 1 130px; min-width:0; min-height:42px; padding:8px 10px; border:1px solid #ded7c9; border-radius:9px; background:white; }
+        .dividend-bulk button { min-height:42px; padding:8px 12px; border-radius:9px; background:#173b36; color:white; font-size:14px; font-weight:700; }
+        .dividend-bulk button:disabled { opacity:.5; }
+        .wealth-shell {
+            --wealth-number-font: Inter, "Helvetica Neue", Arial, "PingFang TC", "Microsoft JhengHei", sans-serif;
+            font-family:var(--wealth-number-font);
+            font-variant-numeric:lining-nums tabular-nums;
+        }
+        .wealth-shell :is(
+            .private-number, .number-font, .mono, input[type="number"], .freedom-meter strong,
+            .wealth-metric strong, .wealth-link-item b, .wealth-stage-dot, .safety-bar-label,
+            .cashflow-calculation dd, .dividend-open strong, .dividend-summary b
+        ) {
+            font-family:var(--wealth-number-font) !important;
+            font-variant-numeric:lining-nums tabular-nums;
+        }
+        .wealth-shell :is(input[type="number"], .dividend-open strong, .dividend-summary b, .cashflow-calculation dd) {
+            letter-spacing:0 !important;
+        }
     </style>
 </head>
 
@@ -443,15 +481,10 @@
             <details class="data-tools" :open="toolsOpen" @mouseenter="openToolsMenu" @mouseleave="scheduleToolsClose" @toggle="toolsOpen = $event.target.open">
                 <summary>管理資料</summary>
                 <div class="data-tools-panel">
-                    <input type="file" ref="excelInput" @change="importExcel" class="hidden" accept=".xlsx,.xls">
-                    <button @click="$refs.excelInput.click()" class="data-tool" title="匯入 Excel 並取代目前資料">
-                        <i class="fa-solid fa-file-import"></i> 匯入 Excel 並取代目前資料
+                    <input type="file" ref="excelImportInput" @change="importExcel" class="hidden" accept=".xlsx,.xls">
+                    <button type="button" @click="$refs.excelImportInput.click()" class="data-tool">
+                        <i class="fa-solid fa-file-import" aria-hidden="true"></i> 匯入 Excel（完整還原）
                     </button>
-                    <input type="file" ref="restoreAccountsInput" @change="restoreCurrentAccounts" class="hidden" accept=".xlsx">
-                    <button @click="$refs.restoreAccountsInput.click()" class="data-tool"><i class="fa-solid fa-file-import"></i> 只還原目前帳戶</button>
-                    <input ref="ownFundsBackfillFile" type="file" accept=".xlsx" class="hidden" @change="importOwnFundsBackfill">
-                    <button @click="$refs.ownFundsBackfillFile.click()" class="data-tool"><i class="fa-solid fa-file-import"></i> 匯入 Excel 歷史補登</button>
-                    <span v-if="ownFundsBackfillStatus" role="status" class="block px-2 text-xs text-[#58716A]">{{ ownFundsBackfillStatus }}</span>
                     <button @click="exportExcel" class="data-tool" title="匯出 Excel">
                         <i class="fa-solid fa-file-export"></i> 匯出 Excel（完整備份）
                     </button>
@@ -465,11 +498,26 @@
                         <button @click="isAutoSync = !isAutoSync" class="data-tool"><i class="fa-solid fa-rotate"></i>{{ isAutoSync ? '停用自動同步' : '啟用自動同步' }}</button>
                         <button @click="logout" class="data-tool text-rose-500"><i class="fa-solid fa-right-from-bracket"></i>登出</button>
                     </template>
+                    <div class="data-tools-divider"></div>
+                    <button type="button" class="data-tool data-clear-trigger" :disabled="isSyncing" @click="openClearDataDialog">清除所有本機資料</button>
                     <div v-if="isSyncing || syncStatus" role="status" class="px-2 pt-2 text-[10px] font-bold text-[#A76B53]">{{ syncStatus || '同步中…' }}</div>
                 </div>
             </details>
             </div>
         </header>
+
+        <dialog ref="clearDataDialog" class="data-clear-dialog" aria-labelledby="clear-data-title" @close="clearDataConfirmation = ''">
+            <form @submit.prevent="clearAllLocalData">
+                <h2 id="clear-data-title">清除所有本機資料</h2>
+                <p>帳戶、貸款、歷史紀錄與財富設定都會清除。自動同步會暫停，雲端備份會保留。</p>
+                <label for="clear-data-confirmation">輸入「清除」以確認</label>
+                <input id="clear-data-confirmation" v-model="clearDataConfirmation" autocomplete="off" spellcheck="false">
+                <div class="data-clear-actions">
+                    <button type="button" @click="$refs.clearDataDialog.close()">取消</button>
+                    <button type="submit" :disabled="clearDataConfirmation !== '清除' || isSyncing">確認清除</button>
+                </div>
+            </form>
+        </dialog>
 
         <!-- ====== Main Content Area ====== -->
         <main class="flex-1 flex flex-col min-h-0">
@@ -797,7 +845,15 @@
                     <div v-if="dividendModalOpen" class="dividend-modal-backdrop" @click.self="closeDividendModal" @keydown.esc="closeDividendModal" role="dialog" aria-modal="true" aria-label="每月股息配息設定">
                         <section class="dividend-modal">
                             <header class="dividend-modal-head"><div><h3>每月股息／配息</h3><p>分別填寫每個月預計收到的總額，系統會自動計算平均。</p></div><button type="button" class="dividend-modal-close" @click="closeDividendModal" aria-label="關閉">×</button></header>
-                            <div class="dividend-modal-body"><div class="dividend-schedule-head"><b>1～12 月配息</b><span>單位：新台幣</span></div><div class="dividend-months"><label v-for="(month, index) in monthLabels" :key="month" class="dividend-month">{{ month }}<input v-model.number="wealthProfile.dividendsByMonth[index]" @change="saveData" @keydown.enter.prevent="$event.target.blur()" type="number" min="0" placeholder="0"></label></div><div class="dividend-summary"><div><span>{{ wealthCurrentMonthLabel }}配息</span><b>NT$ {{ wealthDividendIncome.toLocaleString() }}</b></div><div><span>全年配息合計</span><b>NT$ {{ wealthAnnualDividend.toLocaleString() }}</b></div><div><span>平均每月配息</span><b>NT$ {{ wealthAverageDividend.toLocaleString() }}</b></div></div><button type="button" class="dividend-modal-done" @click="closeDividendModal">完成</button></div>
+                            <div class="dividend-modal-body">
+                                <div class="dividend-bulk">
+                                    <label for="dividend-bulk-amount">每月配息金額（NT$）</label>
+                                    <div>
+                                        <input id="dividend-bulk-amount" v-model.number="dividendBulkAmount" type="number" min="0" step="any" placeholder="輸入金額" @keydown.enter.prevent="applyDividendToAllMonths">
+                                        <button type="button" :disabled="!Number.isFinite(dividendBulkAmount) || dividendBulkAmount < 0" @click="applyDividendToAllMonths">套用至 12 個月</button>
+                                    </div>
+                                </div>
+                                <div class="dividend-schedule-head"><b>1～12 月配息</b><span>單位：新台幣</span></div><div class="dividend-months"><label v-for="(month, index) in monthLabels" :key="month" class="dividend-month">{{ month }}<input v-model.number="wealthProfile.dividendsByMonth[index]" @change="saveData" @keydown.enter.prevent="$event.target.blur()" type="number" min="0" placeholder="0"></label></div><div class="dividend-summary"><div><span>{{ wealthCurrentMonthLabel }}配息</span><b>NT$ {{ wealthDividendIncome.toLocaleString() }}</b></div><div><span>全年配息合計</span><b>NT$ {{ wealthAnnualDividend.toLocaleString() }}</b></div><div><span>平均每月配息</span><b>NT$ {{ wealthAverageDividend.toLocaleString() }}</b></div></div><button type="button" class="dividend-modal-done" @click="closeDividendModal">完成</button></div>
                         </section>
                     </div>
                 </div>
@@ -896,7 +952,7 @@
                 return {
                     currentView: safeLastView === 'wealth' ? 'wealth' : 'deposits',
                     cash: safeCash,
-                    stocks: [],
+                    stocks: safeStocks,
                     depositLogs: safeLogs,
                     reconcileForm: safeReconcile,
                     bankAccounts: safeBankAccounts,
@@ -907,7 +963,6 @@
                     syncStatus: '',
                     isSyncing: false,
                     historicalReviewRate: Number(localStorage.getItem('f_history_own_rate')) || '',
-                    ownFundsBackfillStatus: '',
                     accountForm: { name: '', balance: null, type: 'asset', currency: 'TWD', category: 'general' },
                     accountEditing: {},
                     loanForm: { loanKind: 'installment', name: '', principal: null, annualRate: null, termMonths: null, paidMonths: null, startDate: '', interestPaidThrough: '', nextInterestDate: '', includeInCashflow: true },
@@ -918,15 +973,17 @@
                     usdRate: safeUsdRate,
                     currentUser: null,
                     unsubscribeSnapshot: null,
-                    isAutoSync: true,
+                    isAutoSync: localStorage.getItem('f_assets_auto_sync') !== 'off',
+                    clearDataConfirmation: '',
                     toolsOpen: false,
                     toolsCloseTimer: null,
                     dividendModalOpen: false,
+                    dividendBulkAmount: '',
                     allocationChart: null,
                     trendPeriod: 'month',
                     trendMetric: 'overall',
                     autoSyncTimer: null,
-                    indices: {},
+                    indices: readStoredJson('f_indices', {}, isObject),
                     draggingIdx: null,
                     form: { code: '', shares: null, avgPrice: null, targetRatio: null },
                     hoverInfo: { label: '', price: '', ratio: '' },
@@ -988,6 +1045,7 @@
                     if (val === 'deposits') { this.$nextTick(() => { this.updateChart(); }); }
                 },
                 isAutoSync(enabled) {
+                    localStorage.setItem('f_assets_auto_sync', enabled ? 'on' : 'off');
                     if (!enabled) clearTimeout(this.autoSyncTimer);
                     else if (this.currentUser && this.syncState.dirty) this.debouncedUpload();
                 },
@@ -1162,51 +1220,30 @@
                     const number = Number(value);
                     return Number.isFinite(number) ? number : null;
                 },
-                mergeOwnFundsBackfill(rows, date1904 = false) {
-                    const rowsByDate = new Map();
-                    for (const [index, row] of rows.entries()) {
-                        const date = this.requireExcelDate(row['日期'], `歷史補登第 ${Number.isInteger(row.__rowNum__) ? row.__rowNum__ + 1 : index + 2} 列`, date1904);
-                        const group = rowsByDate.get(date) || [];
-                        group.push(row);
-                        rowsByDate.set(date, group);
-                    }
-                    const counts = new Map();
-                    for (const item of this.history) counts.set(item.date, (counts.get(item.date) || 0) + 1);
-                    let updated = 0;
-                    for (const item of this.history) {
-                        const rowsForDate = rowsByDate.get(item.date);
-                        if (counts.get(item.date) !== 1 || rowsForDate?.length !== 1 || this.getRecordedOwnFundsNet(item) !== null) continue;
-                        const row = rowsForDate[0];
-                        const assets = this.getHistoricalNumber(row['自有資金資產']);
-                        const liabilities = this.getHistoricalNumber(row['自有資金負債']);
-                        const net = this.getHistoricalNumber(row['自有資金淨值']);
-                        const overall = this.getHistoricalNumber(row['淨資產']);
-                        const localOverall = this.getHistoricalNumber(item.value);
-                        if ([assets, liabilities, net, overall, localOverall].includes(null)) continue;
-                        if (Math.abs(assets - liabilities - net) >= 0.005 || Math.abs(overall - localOverall) >= 0.005) continue;
-                        Object.assign(item, { ownFundsAssets: assets, ownFundsLiabilities: liabilities, ownFundsNet: net });
-                        updated++;
-                    }
-                    return updated;
+                historicalRecordKey(date, overall) {
+                    const normalized = this.readExcelDate(date);
+                    const total = this.getHistoricalNumber(overall);
+                    return normalized && total !== null ? `${normalized}|${Math.round(total * 100)}` : null;
                 },
-                async importOwnFundsBackfill(event) {
-                    const file = event.target.files?.[0];
-                    event.target.value = '';
-                    if (!file) return;
-                    try {
-                        const workbook = XLSX.read(await file.arrayBuffer(), { type: 'array' });
-                        const history = workbook.Sheets['歷史紀錄'];
-                        if (!history) throw new Error('找不到「歷史紀錄」工作表');
-                        const rows = XLSX.utils.sheet_to_json(history, { defval: '' });
-                        const updated = this.mergeOwnFundsBackfill(rows, this.usesExcel1904Dates(workbook));
-                        if (updated) {
-                            this.saveData();
-                            this.trendMetric = 'own';
-                            this.$nextTick(() => this.updateHistoryChart());
-                        }
-                        this.ownFundsBackfillStatus = updated ? `已補登 ${updated} 筆自有淨資產` : '沒有可補登的紀錄。日期、整體淨額須相符，且自有淨值尚未補登。';
-                    } catch (error) {
-                        this.ownFundsBackfillStatus = `補登失敗：${error.message}`;
+                uniqueHistoricalRecords(rows, getKey) {
+                    const records = new Map();
+                    for (const row of rows) {
+                        const key = getKey(row);
+                        if (key) records.set(key, records.has(key) ? null : row);
+                    }
+                    return records;
+                },
+                preserveRecordedOwnFunds(incoming) {
+                    const current = this.uniqueHistoricalRecords(this.history, item => this.historicalRecordKey(item.date, item.value));
+                    const target = this.uniqueHistoricalRecords(incoming, item => this.historicalRecordKey(item.date, item.value));
+                    for (const [key, item] of target) {
+                        const previous = current.get(key);
+                        if (!item || !previous || this.getRecordedOwnFundsNet(item) !== null) continue;
+                        const net = this.getRecordedOwnFundsNet(previous);
+                        if (net === null) continue;
+                        item.ownFundsNet = net;
+                        item.ownFundsAssets = previous.ownFundsAssets;
+                        item.ownFundsLiabilities = previous.ownFundsLiabilities;
                     }
                 },
                 getRecordedOwnFundsNet(item) {
@@ -1560,6 +1597,7 @@
                     localStorage.setItem('f_cash', this.cash);
                     localStorage.setItem('f_deps', JSON.stringify(this.depositLogs));
                     localStorage.setItem('f_indices', JSON.stringify(this.indices));
+                    localStorage.setItem('f_reconcile', JSON.stringify(this.reconcileForm));
                     localStorage.setItem('f_banks', JSON.stringify(this.bankAccounts));
                     localStorage.setItem('f_history', JSON.stringify(this.history));
                     localStorage.setItem('f_usd_rate', this.usdRate);
@@ -1569,8 +1607,37 @@
                     localStorage.setItem('f_history_own_choices', JSON.stringify(this.historicalReviewChoices));
                     localStorage.setItem('f_history_own_rate', this.historicalReviewRate);
                 },
+                openClearDataDialog() {
+                    this.clearDataConfirmation = '';
+                    this.$refs.clearDataDialog.showModal();
+                },
+                clearAllLocalData() {
+                    if (this.clearDataConfirmation !== '清除' || this.isSyncing) return false;
+                    clearTimeout(this.autoSyncTimer);
+                    this.isAutoSync = false;
+                    localStorage.setItem('f_assets_auto_sync', 'off');
+                    this.applyAssetBackup({
+                        bankAccounts: [], history: [], stocks: [], depositLogs: [], cash: 0, indices: {},
+                        reconcile: { securitiesCost: 0, bankCash: 0 }, usdRate: 32, wealthProfile: {},
+                        wealthTasks: [], historicalReviewChoices: {}, historicalReviewRate: ''
+                    });
+                    this.accountEditing = {};
+                    this.loanEditing = {};
+                    this.saveData();
+                    this.$refs.clearDataDialog.close();
+                    this.syncStatus = '本機資料已清除，自動同步已暫停';
+                    if (this.currentView === 'deposits') this.updateChart();
+                    return true;
+                },
+                applyDividendToAllMonths() {
+                    const amount = this.dividendBulkAmount;
+                    if (!Number.isFinite(amount) || amount < 0) return;
+                    this.wealthProfile.dividendsByMonth = Array(12).fill(amount);
+                    this.saveData();
+                },
                 closeDividendModal() {
                     this.dividendModalOpen = false;
+                    this.dividendBulkAmount = '';
                     this.saveData();
                 },
 
@@ -1963,6 +2030,10 @@
                         try {
                             const data = new Uint8Array(ev.target.result);
                             const workbook = XLSX.read(data, { type: 'array' });
+                            if (workbook.Sheets['完整備份資料']) {
+                                this.importAssetBackup(workbook.Sheets['完整備份資料']);
+                                return;
+                            }
                             if (workbook.Sheets['帳戶資料']) {
                                 this.importStructuredExcel(workbook, e);
                                 return;
@@ -2005,7 +2076,7 @@
                             if (!importedAccounts.length) return alert('找不到可匯入的帳戶數值，舊資料沒有被變更');
 
                             const netRow = json.find(row => String(row[0] || '').trim() === '剩餘');
-                            if (!netRow) throw new Error('舊版備份缺少「剩餘」列。若只要還原帳戶，請使用「只還原目前帳戶」。');
+                            if (!netRow) throw new Error('舊版備份缺少「剩餘」列。請選擇含歷史紀錄的完整 Excel 備份。');
                             const importedHistory = [];
                             dateColumns.forEach(({ date, column }) => {
                                 const netValue = netRow[column];
@@ -2093,38 +2164,12 @@
                         return account;
                     }).filter(Boolean);
                 },
-                async restoreCurrentAccounts(event) {
-                    const file = event.target.files?.[0];
-                    event.target.value = '';
-                    if (!file) return;
-                    try {
-                        const workbook = XLSX.read(await file.arrayBuffer(), { type: 'array' });
-                        if (!workbook.Sheets['帳戶資料']) throw new Error('缺少帳戶資料工作表');
-                        const accounts = this.readStructuredAccounts(workbook);
-                        if (!accounts.length) throw new Error('找不到帳戶資料');
-                        const settings = workbook.Sheets['財富設定'];
-                        const rows = settings ? XLSX.utils.sheet_to_json(settings, { header: 1, defval: '' }) : [];
-                        const rate = this.getHistoricalNumber(rows.find(row => row[0] === 'usdRate')?.[1]);
-                        if (!confirm(`要從「${file.name}」還原這 ${accounts.length} 個目前帳戶嗎？歷史紀錄與歷史分類會保留。`)) return;
-                        this.exportExcel();
-                        clearTimeout(this.autoSyncTimer);
-                        this.isAutoSync = false;
-                        this.bankAccounts = accounts;
-                        if (rate > 0) this.usdRate = rate;
-                        this.saveData();
-                        this.currentView = 'deposits';
-                        this.updateChart();
-                        alert('已還原目前帳戶，歷史紀錄與歷史分類已保留。');
-                    } catch (error) {
-                        alert(`還原目前帳戶失敗：${error.message}`);
-                    }
-                },
                 importStructuredExcel(workbook, event) {
                     const importedAccounts = this.readStructuredAccounts(workbook);
                     if (!importedAccounts.length) return alert('找不到可匯入的帳戶，舊資料沒有被變更');
 
                     const historySheet = workbook.Sheets['歷史紀錄'];
-                    if (!historySheet) throw new Error('完整備份缺少「歷史紀錄」工作表。若只要還原帳戶，請使用「只還原目前帳戶」。');
+                    if (!historySheet) throw new Error('完整備份缺少「歷史紀錄」工作表。請選擇含歷史紀錄的完整 Excel 備份。');
                     const date1904 = this.usesExcel1904Dates(workbook);
                     const rows = XLSX.utils.sheet_to_json(historySheet, { defval: '' });
                     const importedHistory = rows.map((row, index) => {
@@ -2170,11 +2215,67 @@
                     alert(`完成完整匯入：${importedAccounts.length} 個帳戶、${importedHistory.length} 筆歷史紀錄。`);
                 },
 
-                confirmAndBackupFullImport(accounts, history) {
-                    if (!history.length && this.history.length) {
-                        throw new Error('備份沒有歷史紀錄，已中止完整匯入。若只要還原帳戶，請使用「只還原目前帳戶」。');
+                validateAssetBackup(backup) {
+                    const object = value => value && typeof value === 'object' && !Array.isArray(value);
+                    if (backup?.backupVersion !== 3 ||
+                        !['bankAccounts','history','wealthTasks','stocks','depositLogs'].every(key => Array.isArray(backup[key])) ||
+                        !['wealthProfile','historicalReviewChoices','reconcile','indices'].every(key => object(backup[key])) ||
+                        !Number.isFinite(backup.cash) || !Number.isFinite(backup.usdRate) || backup.usdRate <= 0 ||
+                        (backup.historicalReviewRate !== '' && !Number.isFinite(backup.historicalReviewRate)) ||
+                        !backup.bankAccounts.every(account => object(account) && typeof account.name === 'string'
+                            && ['asset','liability'].includes(account.type) && Number.isFinite(account.balance)) ||
+                        !backup.history.every(item => object(item) && this.readExcelDate(item.date) && Number.isFinite(item.value)
+                            && (item.accounts == null || (Array.isArray(item.accounts) && item.accounts.every(object))))) {
+                        throw new Error('完整備份的帳務欄位缺漏或格式無效');
                     }
-                    if (!confirm(`將匯入 ${accounts.length} 個帳戶與 ${history.length} 筆歷史紀錄，取代目前的帳戶和歷史。系統會先匯出備份。確定繼續？`)) return false;
+                },
+                applyAssetBackup(assets) {
+                    if (assets.backupVersion !== undefined) this.validateAssetBackup(assets);
+                    if (!Array.isArray(assets.bankAccounts) || !Array.isArray(assets.history)) throw new Error('雲端帳務格式不完整');
+                    this.bankAccounts = assets.bankAccounts;
+                    this.history = assets.history;
+                    if (Array.isArray(assets.stocks)) this.stocks = assets.stocks;
+                    if (Array.isArray(assets.depositLogs)) this.depositLogs = assets.depositLogs;
+                    if (Number.isFinite(assets.cash)) this.cash = assets.cash;
+                    if (assets.indices && typeof assets.indices === 'object' && !Array.isArray(assets.indices)) this.indices = assets.indices;
+                    if (assets.reconcile && typeof assets.reconcile === 'object') this.reconcileForm = assets.reconcile;
+                    if (Number(assets.usdRate) > 0) this.usdRate = Number(assets.usdRate);
+                    this.wealthProfile = this.normalizeWealthProfile(assets.wealthProfile || this.wealthProfile);
+                    if (Array.isArray(assets.wealthTasks)) this.wealthTasks = assets.wealthTasks;
+                    if (assets.historicalReviewChoices && typeof assets.historicalReviewChoices === 'object' && !Array.isArray(assets.historicalReviewChoices)) {
+                        this.historicalReviewChoices = assets.historicalReviewChoices;
+                    }
+                    if (assets.historicalReviewRate !== undefined) this.historicalReviewRate = Number(assets.historicalReviewRate) || '';
+                },
+                importAssetBackup(sheet) {
+                    const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+                    if (rows[0]?.[0] !== '完整備份格式' || rows[0]?.[1] !== 3) throw new Error('完整備份格式版本不支援');
+                    const chunks = rows.slice(1);
+                    if (!chunks.length || chunks.some(([index, chunk], i) => index !== i + 1 || typeof chunk !== 'string' || !chunk.length)) {
+                        throw new Error('完整備份資料不完整');
+                    }
+                    let backup;
+                    try { backup = JSON.parse(chunks.map(row => row[1]).join('')); }
+                    catch (_) { throw new Error('完整備份資料無法解析'); }
+                    this.validateAssetBackup(backup);
+                    if (!this.confirmAndBackupFullImport(backup.bankAccounts, backup.history, false)) return;
+                    this.applyAssetBackup(backup);
+                    this.applyHistoricalCorrections();
+                    this.saveData();
+                    this.currentView = 'deposits';
+                    this.updateChart();
+                    alert(`完成完整匯入：${backup.bankAccounts.length} 個帳戶、${backup.history.length} 筆歷史紀錄。`);
+                },
+                confirmAndBackupFullImport(accounts, history, preserveExisting = true) {
+                    if (!history.length && this.history.length) {
+                        throw new Error('備份沒有歷史紀錄，已中止完整匯入。請選擇含歷史紀錄的完整 Excel 備份。');
+                    }
+                    if (preserveExisting) this.preserveRecordedOwnFunds(history);
+                    const count = history.filter(item => this.getRecordedOwnFundsNet(item) !== null).length;
+                    const notice = count < history.length
+                        ? `\n其中 ${history.length - count} 筆未保存自有淨額，若缺少分類，趨勢圖會留空。要完整還原請選「歷史定稿.xlsx」。`
+                        : '';
+                    if (!confirm(`將匯入 ${accounts.length} 個帳戶與 ${history.length} 筆歷史紀錄，其中 ${count} 筆已有自有淨額。${notice}\n系統會先匯出備份。確定繼續？`)) return false;
                     try {
                         this.exportExcel();
                     } catch (_) {
