@@ -2312,7 +2312,12 @@
                     const today = this.localToday();
 
                     // 準備匯出的日期列表 (歷史 + 如果今天沒紀錄則加上今天)
-                    let exportHistory = [...this.history];
+                    const exportHistory = this.history.filter(item =>
+                        (item.value != null && item.value !== '') ||
+                        this.getRecordedOwnFundsNet(item) !== null ||
+                        Object.keys(item.details || {}).length > 0 ||
+                        (Array.isArray(item.accounts) && item.accounts.length > 0)
+                    );
                     const hasToday = exportHistory.some(h => h.date === today);
                     if (!hasToday) {
                         const currentDetails = {};
@@ -2530,6 +2535,7 @@
                                 borderColor: '#6366f1',
                                 backgroundColor: 'rgba(99, 102, 241, 0.1)',
                                 fill: true,
+                                spanGaps: true,
                                 tension: 0.4,
                                 pointRadius: 4,
                                 pointBackgroundColor: '#6366f1'
